@@ -132,6 +132,7 @@ function renderAdaptation(result) {
   select.addEventListener('change',updateShap);updateShap();
 }
 const ciText = (val, ci) => val == null ? '—' : `${percent(val)}${ci ? ` <small class="muted">[${percent(ci[0])}–${percent(ci[1])}]</small>` : ''}`;
+const f1CiText = (val, ci, clusterCi, clusters) => `${ciText(val, ci)}${clusterCi ? `<br><small class="muted">cluster (${clusters} phiên): [${percent(clusterCi[0])}–${percent(clusterCi[1])}]</small>` : ''}`;
 function renderCategoryTable(categories, title='Kết quả theo nhóm tấn công (Attack Category)') {
   if(!categories||!categories.length)return '';
   const rows=categories.map(c=>`<tr><td>${esc(c.category_label)}<br><small class="muted">${esc(c.scenarios.join(', '))}</small></td><td>${esc(c.config)}</td><td>${c.detected}/${c.total}</td><td>${c.is_attack?ciText(c.recall,c.recall_ci):ciText(c.fpr,c.fpr_ci)}</td><td>${c.is_attack?'Recall':'FPR (báo nhầm)'}</td></tr>`).join('');
@@ -144,7 +145,7 @@ function renderCiSummary(data) {
   const update=()=>{
     state.catCiDataset=sel.value;
     const ds=data.datasets.find(d=>d.dataset===sel.value);if(!ds)return;
-    const cfgRows=ds.configs.map(c=>`<tr><td>${esc(c.config)}</td><td>${c.tp}/${c.fp}/${c.tn}/${c.fn}</td><td>${ciText(c.precision,c.precision_ci)}</td><td>${ciText(c.recall,c.recall_ci)}</td><td>${ciText(c.f1,c.f1_ci)}</td><td>${ciText(c.fpr,c.fpr_ci)}</td></tr>`).join('');
+    const cfgRows=ds.configs.map(c=>`<tr><td>${esc(c.config)}</td><td>${c.tp}/${c.fp}/${c.tn}/${c.fn}</td><td>${ciText(c.precision,c.precision_ci)}</td><td>${ciText(c.recall,c.recall_ci)}</td><td>${f1CiText(c.f1,c.f1_ci,c.f1_cluster_ci,c.cluster_count)}</td><td>${ciText(c.fpr,c.fpr_ci)}</td></tr>`).join('');
     $('#cat-ci-body').innerHTML=panel('Chỉ số tổng hợp kèm CI 95%',`<div class="table-wrap evaluation-table"><table><thead><tr><th>Cấu hình</th><th>TP/FP/TN/FN</th><th>Precision [CI 95%]</th><th>Recall [CI 95%]</th><th>F1 [Bootstrap 95%]</th><th>FPR [CI 95%]</th></tr></thead><tbody>${cfgRows}</tbody></table></div>`)+renderCategoryTable(ds.categories);
   };
   sel.addEventListener('change',update);update();

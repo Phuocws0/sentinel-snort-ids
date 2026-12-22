@@ -260,21 +260,14 @@ def verify_ml():
 
 
 def verify_category_ci():
+    from build_category_ci import build_report
     path=ROOT/'docs/evidence/analysis/category-ci-report.json'
     if not path.is_file():
         return
-    report=json.loads(path.read_text())
-    assert len(report['datasets'])==6
-    for ds in report['datasets']:
-        src=ROOT/ds['source_file']
-        assert digest(src)==ds['source_sha256']
-        assert ds['configs'] and ds['categories']
-        for c in ds['configs']:
-            for key in ('precision_ci','recall_ci','fpr_ci','f1_ci'):
-                ci=c[key]
-                if ci is not None:
-                    assert len(ci)==2 and 0.0<=ci[0]<=ci[1]<=1.0
-    print(f"CATEGORY & CI PASS · {len(report['datasets'])} datasets verified")
+    saved=json.loads(path.read_text())
+    recomputed=build_report(ROOT)
+    assert saved==recomputed, 'category-ci-report.json does not match recomputed source metrics/CIs'
+    print(f"CATEGORY & CI PASS · {len(saved['datasets'])} datasets recomputed & matched exactly")
 
 
 if __name__=='__main__':

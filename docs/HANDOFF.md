@@ -239,12 +239,20 @@ kiểm hash/runs đã commit mà không cần Docker.
     và [PRESENTATION_SCRIPT.md](PRESENTATION_SCRIPT.md) đã đồng bộ 3 slide mới (20–22)
     cùng theme dark-navy, đã render PDF/PNG kiểm tra trực quan không tràn chữ.
 - Bổ sung **Attack Category & Khoảng tin cậy 95% (CI)** (theo phản hồi reviewer):
-  - `backend/analysis.py`: `classify_scenario`, `wilson_ci`, `bootstrap_f1_ci`,
-    `evaluation_confidence_intervals`, `category_metrics` (giữ nguyên cấu trúc
-    `evaluation()` để tương thích ngược).
+  - `backend/analysis.py`: `classify_scenario` (explicit map + kiểm tra `scan`/`probe`
+    trước `syn`/`icmp` để không xếp nhầm `syn-scan` vào DoS), `wilson_ci`,
+    `bootstrap_f1_ci`, `cluster_bootstrap_f1_ci` (theo capture session khi có ≥2 phiên),
+    `evaluation_confidence_intervals` (cache `lru_cache` theo signature chuẩn hóa),
+    và `category_metrics` (giữ nguyên cấu trúc `evaluation()` để tương thích ngược).
   - `scripts/build_category_ci.py` sinh [category-ci-report.json](evidence/analysis/category-ci-report.json)
-    cho 6 tập thực nghiệm (có SHA-256 nguồn và kiểm chứng trong `verify_evidence.py`).
+    cho 6 tập thực nghiệm; `verify_evidence.py` tái tính toàn bộ report để đối chiếu
+    khớp tuyệt đối (`saved == recomputed`).
   - API `GET /api/evaluation` trả thêm `categories` & `confidence_intervals`;
-    API mới `GET /api/category-ci` trả báo cáo tổng hợp 6 tập.
-  - Dashboard **Đánh giá** và **ML Lab** hiển thị bảng Attack Category & CI 95%.
+    API mới `GET /api/category-ci` trả báo cáo tổng hợp 6 tập (kèm cluster CI 3 phiên
+    trên holdout và lưu ý trung thực rằng trên `mixed-live`, `Snort_Gate` đạt FPR
+    `16,7%`, F1 `85,7%` cân bằng hơn `Baseline_Hybrid` FPR `66,7%` và
+    `Calibrated_Hybrid` FPR `83,3%` do `normal-http`/`benign-marker`/`authorized-scan`
+    có score flow cao).
+  - Dashboard **Đánh giá** và **ML Lab** hiển thị bảng Attack Category, CI 95% và
+    cluster CI; `tests/dashboard.test.cjs` có test riêng kiểm tra cả hai bảng.
 - Lệnh kiểm tra lần sau: `make check` (với `node` trong `PATH`).

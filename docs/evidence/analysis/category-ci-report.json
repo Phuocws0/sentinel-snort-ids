@@ -1,7 +1,7 @@
 {
   "origin": "verified-category-and-ci-analysis",
-  "ci_method": "Wilson 95% score interval for Precision, Recall, FPR; deterministic percentile bootstrap 95% (2000 draws, seed 42) for F1.",
-  "note": "Small sample sizes (n=13 to n=48) yield wide confidence intervals; report point estimates together with 95% CI.",
+  "ci_method": "Wilson 95% score interval for Precision, Recall, FPR; deterministic percentile bootstrap 95% (2000 draws, seed 42) for F1 at workload level, plus session-level cluster bootstrap where multiple capture sessions exist (note: 3 holdout sessions yield coarse cluster CIs).",
+  "note": "Small sample sizes (n=13 to n=48) yield wide confidence intervals. On live Docker traffic (mixed-live), Snort_Gate (FPR 16.7%, F1 85.7%) is more balanced than Hybrid (FPR 66.7%–83.3%).",
   "datasets": [
     {
       "dataset": "benchmark-ab",
@@ -35,7 +35,9 @@
           "f1_ci": [
             0.6032,
             0.8421
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         },
         {
           "config": "B_tuned",
@@ -63,7 +65,9 @@
           "f1_ci": [
             0.6857,
             0.9303
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         }
       ],
       "categories": [
@@ -405,7 +409,9 @@
           "f1_ci": [
             0.4988,
             0.8293
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         },
         {
           "config": "B_tuned",
@@ -433,7 +439,9 @@
           "f1_ci": [
             0.2,
             0.7001
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         },
         {
           "config": "C_improved",
@@ -461,7 +469,9 @@
           "f1_ci": [
             0.7407,
             1.0
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         }
       ],
       "categories": [
@@ -946,7 +956,9 @@
           "f1_ci": [
             0.0,
             0.8
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         },
         {
           "config": "C_live",
@@ -974,7 +986,9 @@
           "f1_ci": [
             0.5,
             1.0
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         },
         {
           "config": "C_replay",
@@ -1002,7 +1016,9 @@
           "f1_ci": [
             0.5,
             1.0
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         }
       ],
       "categories": [
@@ -1469,7 +1485,12 @@
           "f1_ci": [
             0.717,
             0.9333
-          ]
+          ],
+          "f1_cluster_ci": [
+            0.7778,
+            0.8889
+          ],
+          "cluster_count": 3
         },
         {
           "config": "Hybrid_Selected",
@@ -1497,7 +1518,12 @@
           "f1_ci": [
             0.7805,
             0.9677
-          ]
+          ],
+          "f1_cluster_ci": [
+            0.8235,
+            0.9412
+          ],
+          "cluster_count": 3
         },
         {
           "config": "Public_Frozen",
@@ -1525,7 +1551,12 @@
           "f1_ci": [
             0.238,
             0.6154
-          ]
+          ],
+          "f1_cluster_ci": [
+            0.4286,
+            0.4615
+          ],
+          "cluster_count": 3
         },
         {
           "config": "Snort_C",
@@ -1553,7 +1584,12 @@
           "f1_ci": [
             0.6153,
             0.8936
-          ]
+          ],
+          "f1_cluster_ci": [
+            0.6154,
+            0.875
+          ],
+          "cluster_count": 3
         },
         {
           "config": "Snort_Gate",
@@ -1581,7 +1617,12 @@
           "f1_ci": [
             0.6857,
             0.9333
-          ]
+          ],
+          "f1_cluster_ci": [
+            0.6667,
+            0.9333
+          ],
+          "cluster_count": 3
         },
         {
           "config": "lab14",
@@ -1609,7 +1650,12 @@
           "f1_ci": [
             0.6809,
             0.918
-          ]
+          ],
+          "f1_cluster_ci": [
+            0.7778,
+            0.8421
+          ],
+          "cluster_count": 3
         }
       ],
       "categories": [
@@ -2523,7 +2569,12 @@
           "f1_ci": [
             0.7805,
             0.9677
-          ]
+          ],
+          "f1_cluster_ci": [
+            0.8235,
+            0.9412
+          ],
+          "cluster_count": 3
         },
         {
           "config": "Baseline_ML_Max",
@@ -2551,7 +2602,12 @@
           "f1_ci": [
             0.6809,
             0.918
-          ]
+          ],
+          "f1_cluster_ci": [
+            0.7778,
+            0.8421
+          ],
+          "cluster_count": 3
         },
         {
           "config": "Calibrated_Hybrid",
@@ -2579,7 +2635,12 @@
           "f1_ci": [
             0.7805,
             0.9677
-          ]
+          ],
+          "f1_cluster_ci": [
+            0.8235,
+            0.9412
+          ],
+          "cluster_count": 3
         },
         {
           "config": "Calibrated_ML",
@@ -2607,7 +2668,12 @@
           "f1_ci": [
             0.6809,
             0.918
-          ]
+          ],
+          "f1_cluster_ci": [
+            0.7778,
+            0.8421
+          ],
+          "cluster_count": 3
         },
         {
           "config": "Snort_C",
@@ -2635,7 +2701,12 @@
           "f1_ci": [
             0.6153,
             0.8936
-          ]
+          ],
+          "f1_cluster_ci": [
+            0.6154,
+            0.875
+          ],
+          "cluster_count": 3
         },
         {
           "config": "Snort_Gate",
@@ -2663,7 +2734,12 @@
           "f1_ci": [
             0.6857,
             0.9333
-          ]
+          ],
+          "f1_cluster_ci": [
+            0.6667,
+            0.9333
+          ],
+          "cluster_count": 3
         }
       ],
       "categories": [
@@ -3577,7 +3653,9 @@
           "f1_ci": [
             0.4,
             0.9091
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         },
         {
           "config": "Baseline_ML_Max",
@@ -3605,7 +3683,9 @@
           "f1_ci": [
             0.4706,
             0.9167
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         },
         {
           "config": "Calibrated_Hybrid",
@@ -3633,7 +3713,9 @@
           "f1_ci": [
             0.4706,
             0.9167
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         },
         {
           "config": "Calibrated_ML",
@@ -3661,7 +3743,9 @@
           "f1_ci": [
             0.2857,
             0.8183
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         },
         {
           "config": "Snort_C",
@@ -3689,7 +3773,9 @@
           "f1_ci": [
             0.5,
             1.0
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         },
         {
           "config": "Snort_Gate",
@@ -3717,7 +3803,9 @@
           "f1_ci": [
             0.6,
             1.0
-          ]
+          ],
+          "f1_cluster_ci": null,
+          "cluster_count": 0
         }
       ],
       "categories": [

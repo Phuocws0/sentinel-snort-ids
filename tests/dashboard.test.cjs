@@ -60,11 +60,23 @@ test('dashboard API workflows in DOM emulator', {timeout:30000},async t=>{
       assert.equal(d.querySelectorAll('#filtered-table img').length,0);assert.match($('#filtered-table').textContent,/<img/);
       assert.match($('#provenance').textContent,/DỮ LIỆU NHẬP/);
     });
-    await t.test('evaluation renders metrics and labels synthetic trials',async()=>{
+    await t.test('evaluation renders metrics, CI 95%, attack categories, and labels synthetic trials',async()=>{
       await waitFor(()=>!$('#refresh').disabled,'refresh finished');change('#dataset','demo');
       await waitFor(()=>$('#provenance').textContent.startsWith('DEMO'),'demo switched');click('[data-page="evaluation"]');
       await waitFor(()=>d.querySelectorAll('.eval-card').length===2,'evaluation');assert.match($('#content').textContent,/fixture mô phỏng/);
       assert.match($('#content').textContent,/Precision/);
+      assert.match($('#content').textContent,/Khoảng tin cậy 95%/);
+      assert.match($('#content').textContent,/Attack Category/);
+    });
+    await t.test('ml lab renders category & CI summary with session cluster CI and dataset switching',async()=>{
+      click('[data-page="ml"]');
+      await waitFor(()=>$('#ml-category-ci')&&$('#cat-ci-dataset'),'ml category ci');
+      assert.match($('#cat-ci-body').textContent,/cluster \(3 phiên\)/);
+      assert.match($('#cat-ci-body').textContent,/DoS \/ Rate Flood/);
+      change('#cat-ci-dataset','ml-calibration-mixed-live');
+      await waitFor(()=>$('#cat-ci-body').textContent.includes('Calibrated_Hybrid'),'mixed-live category ci');
+      assert.match($('#cat-ci-body').textContent,/Snort_Gate/);
+      assert.match($('#cat-ci-body').textContent,/83\.3%/);
     });
     await t.test('rule catalog and lab guide load',async()=>{
       click('[data-page="lab"]');await waitFor(()=>d.querySelectorAll('.rule-card').length===5,'catalog');

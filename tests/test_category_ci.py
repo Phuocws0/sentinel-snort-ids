@@ -2,9 +2,11 @@ import math
 from fastapi.testclient import TestClient
 
 from backend.analysis import (
+    _cached_confidence_intervals,
     bootstrap_f1_ci,
     category_metrics,
     classify_scenario,
+    cluster_bootstrap_f1_ci,
     evaluation_confidence_intervals,
     wilson_ci,
 )
@@ -15,6 +17,8 @@ def test_classify_scenario():
     assert classify_scenario('icmp-rate', 1) == 'rate_flood'
     assert classify_scenario('syn-32', 1) == 'rate_flood'
     assert classify_scenario('slow-port-scan', 1) == 'port_scan'
+    assert classify_scenario('syn-scan', 1) == 'port_scan'
+    assert classify_scenario('syn-probe', 1) == 'port_scan'
     assert classify_scenario('sql-body', 1) == 'sqli'
     assert classify_scenario('xss-attribute', 1) == 'xss'
     assert classify_scenario('unknown-exploit', 1) == 'other'
@@ -31,16 +35,48 @@ def test_wilson_and_bootstrap_ci():
     assert math.isclose(wilson_ci(5, 10)[0] + wilson_ci(5, 10)[1], 1.0, abs_tol=1e-4)
 
     cases = [
-        {'config': 'C', 'run_id': f'r{i}', 'scenario': 'sql-query', 'label': 1, 'predicted': 1}
+        {'config': 'C', 'run_id': f'r{i}', 'scenario': 'sql-query', 'label': 1, 'predicted': 1, 'session': f's{i % 3}'}
         for i in range(6)
     ] + [
-        {'config': 'C', 'run_id': f'b{i}', 'scenario': 'normal-http', 'label': 0, 'predicted': 0}
+        {'config': 'C', 'run_id': f'b{i}', 'scenario': 'normal-http', 'label': 0, 'predicted': 0, 'session': f's{i % 3}'}
         for i in range(6)
     ]
     assert bootstrap_f1_ci([]) is None
     f1_ci = bootstrap_f1_ci(cases, iterations=500, seed=42)
     assert f1_ci == [1.0, 1.0]
     assert f1_ci == bootstrap_f1_ci(cases, iterations=500, seed=42)
+
+    # Session-level cluster bootstrap handles multi-session cases and skips single/missing sessions.
+    cl_ci, k = cluster_bootstrap_f1_ci(cases, 'session', iterations=500, seed=42)
+    assert k == 3 and cl_ci == [1.0, 1.0]
+    no_cl, k0 = cluster_bootstrap_f1_ci([{k: v for k, v in c.items() if k != 'session'} for c in cases])
+    assert no_cl is None and k0 == 0
+
+
+def test_ci_caching_and_recomputation():
+    rows = [
+        {'config': 'C', 'run_id': 'a1', 'scenario': 'sql-query', 'label': 1, 'predicted': 1, 'session': 's1'},
+        {'config': 'C', 'run_id': 'a2', 'scenario': 'slow-scan', 'label': 1, 'predicted': 0, 'session': 's2'},
+        {'config': 'C', 'run_id': 'b1', 'scenario': 'normal-http', 'label': 0, 'predicted': 0, 'session': 's1'},
+        {'config': 'C', 'run_id': 'b2', 'scenario': 'benign-ping', 'label': 0, 'predicted': 1, 'session': 's2'},
+    ]
+    _cached_confidence_intervals.cache_clear()
+    first = evaluation_confidence_intervals(rows, iterations=300, seed=7)
+    info1 = _cached_confidence_intervals.cache_info()
+    second = evaluation_confidence_intervals(list(reversed(rows)), iterations=300, seed=7)
+    info2 = _cached_confidence_intervals.cache_info()
+    assert first == second
+    assert info2.hits == info1.hits + 1
+    assert first[0]['cluster_count'] == 2
+    assert first[0]['f1_cluster_ci'] is not None
+
+
+def test_category_ci_evidence_matches_recomputation():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+    from verify_evidence import verify_category_ci
+    verify_category_ci()
 
 
 def test_category_metrics_and_endpoints(tmp_path):
