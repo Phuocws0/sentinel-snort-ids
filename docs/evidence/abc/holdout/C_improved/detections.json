@@ -1,0 +1,224 @@
+[
+  {
+    "config": "C_improved",
+    "run_id": "holdout-000",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-001",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-002",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-003",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-004",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-005",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-006",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-007",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-008",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-009",
+    "first_alert_utc": "2026-12-23T00:18:06.300000+00:00",
+    "seconds_from_first_packet": 6.3,
+    "matching_alerts": 2,
+    "rules": [
+      "1:1000002:2"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-010",
+    "first_alert_utc": "2026-12-23T00:20:12.000000+00:00",
+    "seconds_from_first_packet": 12.0,
+    "matching_alerts": 1,
+    "rules": [
+      "122:1:1"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-011",
+    "first_alert_utc": "2026-12-23T00:22:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000004:2"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-012",
+    "first_alert_utc": "2026-12-23T00:24:04.200000+00:00",
+    "seconds_from_first_packet": 4.2,
+    "matching_alerts": 7,
+    "rules": [
+      "1:1000001:2"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-013",
+    "first_alert_utc": "2026-12-23T00:26:02.100000+00:00",
+    "seconds_from_first_packet": 2.1,
+    "matching_alerts": 27,
+    "rules": [
+      "1:1000001:2"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-014",
+    "first_alert_utc": "2026-12-23T00:28:04.200000+00:00",
+    "seconds_from_first_packet": 4.2,
+    "matching_alerts": 17,
+    "rules": [
+      "1:1000002:2"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-015",
+    "first_alert_utc": "2026-12-23T00:30:02.400000+00:00",
+    "seconds_from_first_packet": 2.4,
+    "matching_alerts": 34,
+    "rules": [
+      "1:1000002:2"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-016",
+    "first_alert_utc": "2026-12-23T00:32:01.550000+00:00",
+    "seconds_from_first_packet": 1.55,
+    "matching_alerts": 1,
+    "rules": [
+      "122:1:1"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-017",
+    "first_alert_utc": "2026-12-23T00:34:13.000000+00:00",
+    "seconds_from_first_packet": 13.0,
+    "matching_alerts": 1,
+    "rules": [
+      "122:1:1"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-018",
+    "first_alert_utc": "2026-12-23T00:36:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000003:2"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-019",
+    "first_alert_utc": "2026-12-23T00:38:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000010:1"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-020",
+    "first_alert_utc": "2026-12-23T00:40:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000004:2"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-021",
+    "first_alert_utc": "2026-12-23T00:42:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000011:1"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-022",
+    "first_alert_utc": "2026-12-23T00:44:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000013:1"
+    ]
+  },
+  {
+    "config": "C_improved",
+    "run_id": "holdout-023",
+    "first_alert_utc": "2026-12-23T00:46:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000014:1"
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+[
+  [
+    "NIST",
+    "Guide to Intrusion Detection and Prevention Systems (IDPS), SP 800-94",
+    "https://csrc.nist.gov/pubs/sp/800/94/final",
+    "2007"
+  ],
+  [
+    "W. Eddy, ed.",
+    "Transmission Control Protocol (TCP), RFC 9293",
+    "https://www.rfc-editor.org/rfc/rfc9293.html",
+    "2022"
+  ],
+  [
+    "J. Postel",
+    "Internet Control Message Protocol, RFC 792",
+    "https://www.rfc-editor.org/rfc/rfc792.html",
+    "1981"
+  ],
+  [
+    "OWASP Foundation",
+    "SQL Injection",
+    "https://community.owasp.org/attacks/SQL_Injection",
+    "n.d."
+  ],
+  [
+    "OWASP Foundation",
+    "Cross Site Scripting (XSS)",
+    "https://community.owasp.org/attacks/xss/",
+    "n.d."
+  ],
+  [
+    "Snort",
+    "http_uri and http_raw_uri, Snort 3 Rule Writing Guide",
+    "https://docs.snort.org/rules/options/payload/http/uri",
+    "n.d."
+  ],
+  [
+    "Snort",
+    "The Basics, Snort 3 Rule Writing Guide",
+    "https://docs.snort.org/rules/",
+    "n.d."
+  ],
+  [
+    "Snort",
+    "detection_filter, Snort 3 Rule Writing Guide",
+    "https://docs.snort.org/rules/options/post/detection_filter",
+    "n.d."
+  ],
+  [
+    "Snort",
+    "Alert Logging, Snort 3 Rule Writing Guide",
+    "https://docs.snort.org/start/alert_logging",
+    "n.d."
+  ],
+  [
+    "FastAPI",
+    "Static Files",
+    "https://fastapi.tiangolo.com/tutorial/static-files/",
+    "n.d."
+  ],
+  [
+    "SQLite",
+    "Transaction",
+    "https://www.sqlite.org/lang_transaction.html",
+    "n.d."
+  ],
+  [
+    "K. Kent, S. Chevalier, T. Grance and H. Dang",
+    "Guide to Integrating Forensic Techniques into Incident Response, NIST SP 800-86",
+    "https://csrc.nist.gov/pubs/sp/800/86/final",
+    "2006"
+  ],
+  [
+    "Docker",
+    "Bridge network driver",
+    "https://docs.docker.com/engine/network/drivers/bridge/",
+    "n.d."
+  ],
+  [
+    "Snort",
+    "Reading Traffic, Snort 3 Rule Writing Guide",
+    "https://docs.snort.org/start/inspection",
+    "n.d."
+  ]
+]

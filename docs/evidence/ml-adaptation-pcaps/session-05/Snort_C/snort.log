@@ -1,0 +1,190 @@
+--------------------------------------------------
+o")~   Snort++ 3.10.0.0
+--------------------------------------------------
+Loading /work/sensor/snort-c.lua:
+Loading sensor/snort.lua:
+Loading /home/snorty/snort3/etc/snort/snort_defaults.lua:
+Finished /home/snorty/snort3/etc/snort/snort_defaults.lua:
+Finished sensor/snort.lua:
+	trace
+	active
+	alerts
+	daq
+	decode
+	host_cache
+	host_tracker
+	hosts
+	network
+	process
+	search_engine
+	so_proxy
+	http_inspect
+	port_scan
+	alert_json
+	stream_tcp
+	stream_icmp
+	stream
+	ips
+	stream_ip
+	stream_udp
+	binder
+	packets
+	output
+Finished /work/sensor/snort-c.lua:
+Loading rule args:
+Loading /experiment.rules:
+Finished /experiment.rules:
+Finished rule args:
+--------------------------------------------------
+pcre counts
+               pcre_rules: 6
+              pcre_native: 6
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               0     651       0     651    /work/sensor/snort-c.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 651
+               text rules: 11
+            builtin rules: 640
+            option chains: 651
+            chain headers: 4
+--------------------------------------------------
+port rule counts
+             tcp     udp    icmp      ip
+     any     641       0       1       0
+   total     641       0       1       0
+--------------------------------------------------
+service rule counts          to-srv  to-cli
+                     http:        9       0
+                    http2:        9       0
+                    http3:        9       0
+                    total:       27       0
+--------------------------------------------------
+fast pattern groups
+                to_server: 6
+--------------------------------------------------
+search engine (ac_bnfa)
+                instances: 6
+                 patterns: 27
+            pattern chars: 141
+               num states: 135
+         num match states: 27
+             memory scale: KB
+             total memory: 11.3115
+           pattern memory: 1.18652
+        match list memory: 1.89844
+        transition memory: 7.47656
+        fast pattern only: 3
+--------------------------------------------------
+pcap DAQ configured to read-file.
+Commencing packet processing
+Retry queue interval is: 200 ms
+++ [0] /results/session-05/cases/mixed.pcap
+-- [0] /results/session-05/cases/mixed.pcap
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                    pcaps: 1
+                 received: 750
+                 analyzed: 750
+                    allow: 750
+                 rx_bytes: 56527
+--------------------------------------------------
+codec
+                    total: 750         	(100.000%)
+                      eth: 750         	(100.000%)
+                    icmp4: 87          	( 11.600%)
+                     ipv4: 750         	(100.000%)
+                      tcp: 663         	( 88.400%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+ac_bnfa
+                 searches: 63
+                  matches: 9
+                    bytes: 1221
+--------------------------------------------------
+binder
+              raw_packets: 243
+                new_flows: 62
+                 no_match: 185
+                 inspects: 305
+--------------------------------------------------
+detection
+                 analyzed: 750
+               hard_evals: 813
+             pdu_searches: 63
+                   alerts: 35
+             total_alerts: 35
+                   logged: 35
+                buf_dumps: 4
+--------------------------------------------------
+http_inspect
+                    flows: 60
+                    scans: 303
+              reassembles: 303
+              inspections: 303
+                 requests: 60
+                responses: 60
+             get_requests: 57
+            post_requests: 3
+           request_bodies: 3
+       uri_normalizations: 3
+  max_concurrent_sessions: 2
+              total_bytes: 13192
+--------------------------------------------------
+ips_actions
+                    alert: 35
+--------------------------------------------------
+port_scan
+                  packets: 750
+                 trackers: 19
+--------------------------------------------------
+search_engine
+               max_queued: 3
+            total_flushed: 7
+            total_inserts: 9
+             total_unique: 7
+     non_qualified_events: 785
+         qualified_events: 35
+--------------------------------------------------
+stream
+                    flows: 62
+             total_prunes: 60
+            closed_prunes: 60
+--------------------------------------------------
+stream_icmp
+                 sessions: 2
+                      max: 2
+                  created: 2
+                 released: 2
+--------------------------------------------------
+stream_tcp
+                 sessions: 60
+                      max: 60
+                  created: 60
+                 released: 60
+             instantiated: 60
+                   setups: 60
+         syn_ack_trackers: 60
+              segs_queued: 120
+            segs_released: 120
+                segs_used: 120
+          rebuilt_packets: 303
+            rebuilt_bytes: 13912
+                 syn_acks: 60
+                     fins: 120
+                 max_segs: 1
+                max_bytes: 258
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+timing
+                  runtime: 00:00:00
+                  seconds: 0.030128
+                 pkts/sec: 24894
+                Mbits/sec: 15
+o")~   Snort exiting

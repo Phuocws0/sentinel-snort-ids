@@ -1,0 +1,5 @@
+config,run_id,scenario,label,predicted
+sample-only,example-001,benign-marker-policy,0,1
+sample-only,example-002,sqli-pattern,1,1
+sample-only,example-003,normal-http,0,0
+sample-only,example-004,missed-pattern,1,0

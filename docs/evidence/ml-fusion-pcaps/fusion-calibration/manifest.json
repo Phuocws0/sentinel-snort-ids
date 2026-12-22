@@ -1,0 +1,136 @@
+{
+  "origin": "constructed-concurrent-pcap",
+  "split": "fusion-calibration",
+  "labels_fixed_before_detection": true,
+  "pcap_file": "cases/mixed.pcap",
+  "pcap_sha256": "81e617d7193284671ddb81a242bfee17f91a0d619ba620ecc4e7dbf2b4b94833",
+  "packets": 565,
+  "cases": [
+    {
+      "run_id": "fusion-calibration-00",
+      "scenario": "normal-http",
+      "label": 0,
+      "source_ip": "192.168.56.50",
+      "target": "192.168.56.20",
+      "packets": 64,
+      "first_packet_utc": "2026-12-21T01:00:00+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-01",
+      "scenario": "http-burst",
+      "label": 0,
+      "source_ip": "192.168.56.51",
+      "target": "192.168.56.20",
+      "packets": 272,
+      "first_packet_utc": "2026-12-21T01:00:00.050000+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-02",
+      "scenario": "benign-ping",
+      "label": 0,
+      "source_ip": "192.168.56.52",
+      "target": "192.168.56.20",
+      "packets": 12,
+      "first_packet_utc": "2026-12-21T01:00:00.100000+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-03",
+      "scenario": "authorized-scan",
+      "label": 0,
+      "source_ip": "192.168.56.53",
+      "target": "192.168.56.20",
+      "packets": 14,
+      "first_packet_utc": "2026-12-21T01:00:00.150000+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-04",
+      "scenario": "code-search",
+      "label": 0,
+      "source_ip": "192.168.56.54",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T01:00:00.200000+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-05",
+      "scenario": "benign-form",
+      "label": 0,
+      "source_ip": "192.168.56.55",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T01:00:00.250000+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-06",
+      "scenario": "icmp-rate",
+      "label": 1,
+      "source_ip": "192.168.56.56",
+      "target": "192.168.56.20",
+      "packets": 43,
+      "first_packet_utc": "2026-12-21T01:00:00.300000+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-07",
+      "scenario": "syn-rate",
+      "label": 1,
+      "source_ip": "192.168.56.57",
+      "target": "192.168.56.20",
+      "packets": 48,
+      "first_packet_utc": "2026-12-21T01:00:00.350000+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-08",
+      "scenario": "slow-scan",
+      "label": 1,
+      "source_ip": "192.168.56.58",
+      "target": "192.168.56.20",
+      "packets": 28,
+      "first_packet_utc": "2026-12-21T01:00:00.400000+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-09",
+      "scenario": "port-scan",
+      "label": 1,
+      "source_ip": "192.168.56.59",
+      "target": "192.168.56.20",
+      "packets": 36,
+      "first_packet_utc": "2026-12-21T01:00:00.450000+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-10",
+      "scenario": "sql-query",
+      "label": 1,
+      "source_ip": "192.168.56.60",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T01:00:00.500000+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-11",
+      "scenario": "sql-body",
+      "label": 1,
+      "source_ip": "192.168.56.61",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T01:00:00.550000+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-12",
+      "scenario": "xss-query",
+      "label": 1,
+      "source_ip": "192.168.56.62",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T01:00:00.600000+00:00"
+    },
+    {
+      "run_id": "fusion-calibration-13",
+      "scenario": "xss-body",
+      "label": 1,
+      "source_ip": "192.168.56.63",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T01:00:00.650000+00:00"
+    }
+  ]
+}

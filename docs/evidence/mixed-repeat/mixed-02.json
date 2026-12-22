@@ -1,0 +1,9 @@
+{
+  "run_id": "mixed-02",
+  "source_ip": "172.30.87.33",
+  "target": "172.30.87.20",
+  "completed": 8,
+  "started_utc": "2026-12-22T05:39:36.667003+00:00",
+  "finished_utc": "2026-12-22T05:39:39.869024+00:00",
+  "http_statuses": []
+}

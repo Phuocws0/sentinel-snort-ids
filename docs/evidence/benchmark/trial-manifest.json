@@ -1,0 +1,447 @@
+{
+  "origin": "constructed-labelled-pcaps",
+  "labels_fixed_before_detection": true,
+  "cases": [
+    {
+      "run_id": "trial-000",
+      "scenario": "normal-home",
+      "label": 0,
+      "source_ip": "192.168.56.30",
+      "repeat": 0,
+      "packets": 8,
+      "pcap_file": "trial-000.pcap",
+      "pcap_sha256": "5bc1a913585cca9efd4c72199617555080f99f94c1c35dda15716d607008c998"
+    },
+    {
+      "run_id": "trial-001",
+      "scenario": "normal-search",
+      "label": 0,
+      "source_ip": "192.168.56.31",
+      "repeat": 0,
+      "packets": 8,
+      "pcap_file": "trial-001.pcap",
+      "pcap_sha256": "d6c924b7fa57d74f62006109674d8bdc7d0d9809b28e9bea1e6899a329b61403"
+    },
+    {
+      "run_id": "trial-002",
+      "scenario": "normal-union-word",
+      "label": 0,
+      "source_ip": "192.168.56.32",
+      "repeat": 0,
+      "packets": 8,
+      "pcap_file": "trial-002.pcap",
+      "pcap_sha256": "fef9ff4ab10dc8920b3164da22173c66843cb0a4d2c6aaf58c2a37e4782a9b6a"
+    },
+    {
+      "run_id": "trial-003",
+      "scenario": "normal-encoded-text",
+      "label": 0,
+      "source_ip": "192.168.56.33",
+      "repeat": 0,
+      "packets": 8,
+      "pcap_file": "trial-003.pcap",
+      "pcap_sha256": "acd5388696bd6168552b5cacf3472f27c1afdb6a366db48690a0c354fde498fd"
+    },
+    {
+      "run_id": "trial-004",
+      "scenario": "benign-marker",
+      "label": 0,
+      "source_ip": "192.168.56.34",
+      "repeat": 0,
+      "packets": 8,
+      "pcap_file": "trial-004.pcap",
+      "pcap_sha256": "bf4b902898d7e19c8dd66ade8422270e593ea6e21a33fefa4e9fdd67dd2a14bc"
+    },
+    {
+      "run_id": "trial-005",
+      "scenario": "benign-ping-1",
+      "label": 0,
+      "source_ip": "192.168.56.35",
+      "repeat": 0,
+      "packets": 1,
+      "pcap_file": "trial-005.pcap",
+      "pcap_sha256": "b52069babe25335883b13f8bfffa9e6f3b4146a0a1414fb1b4e0ab01f892e93d"
+    },
+    {
+      "run_id": "trial-006",
+      "scenario": "benign-ping-5",
+      "label": 0,
+      "source_ip": "192.168.56.36",
+      "repeat": 0,
+      "packets": 5,
+      "pcap_file": "trial-006.pcap",
+      "pcap_sha256": "3ccba9655936a45a7c93cdd8bc3d9252d22a4a765ed5b94aa0daf073f92f8fd7"
+    },
+    {
+      "run_id": "trial-007",
+      "scenario": "benign-ping-10",
+      "label": 0,
+      "source_ip": "192.168.56.37",
+      "repeat": 0,
+      "packets": 10,
+      "pcap_file": "trial-007.pcap",
+      "pcap_sha256": "587ed8652df5a142fd30d62ee93979be18cd6ef5c56367413e14ca84988eb67c"
+    },
+    {
+      "run_id": "trial-008",
+      "scenario": "legitimate-http-burst",
+      "label": 0,
+      "source_ip": "192.168.56.38",
+      "repeat": 0,
+      "packets": 200,
+      "pcap_file": "trial-008.pcap",
+      "pcap_sha256": "3a8d84770d668aead0b8a4b12288ef5f87e577930b5c685403810aa1641edf7d"
+    },
+    {
+      "run_id": "trial-009",
+      "scenario": "sqli-union",
+      "label": 1,
+      "source_ip": "192.168.56.39",
+      "repeat": 0,
+      "packets": 8,
+      "pcap_file": "trial-009.pcap",
+      "pcap_sha256": "9714c8c87722cb25934a327c5177d95ca125810660ff1eb7bf66d0b96c8cb2e5"
+    },
+    {
+      "run_id": "trial-010",
+      "scenario": "sqli-lowercase",
+      "label": 1,
+      "source_ip": "192.168.56.40",
+      "repeat": 0,
+      "packets": 8,
+      "pcap_file": "trial-010.pcap",
+      "pcap_sha256": "82a955a94cb694b61a47c805542c94ca505ea3a0ddd8e1d1c4af400ba27e9095"
+    },
+    {
+      "run_id": "trial-011",
+      "scenario": "xss-script",
+      "label": 1,
+      "source_ip": "192.168.56.41",
+      "repeat": 0,
+      "packets": 8,
+      "pcap_file": "trial-011.pcap",
+      "pcap_sha256": "9bbd8520593888afac8aabd915fe561cb303d068887a1c97306494697f92ddb3"
+    },
+    {
+      "run_id": "trial-012",
+      "scenario": "xss-uppercase",
+      "label": 1,
+      "source_ip": "192.168.56.42",
+      "repeat": 0,
+      "packets": 8,
+      "pcap_file": "trial-012.pcap",
+      "pcap_sha256": "5b85c2bc9ea7b9cad6d2b99b8bdc1e17ffcec441fb2f68501c706bb1b278eba4"
+    },
+    {
+      "run_id": "trial-013",
+      "scenario": "syn-21",
+      "label": 1,
+      "source_ip": "192.168.56.43",
+      "repeat": 0,
+      "packets": 21,
+      "pcap_file": "trial-013.pcap",
+      "pcap_sha256": "3121cbc9c00d3472c6643532217ea07d5b1b166ddbfb6d11e6634e120a905f58"
+    },
+    {
+      "run_id": "trial-014",
+      "scenario": "syn-32",
+      "label": 1,
+      "source_ip": "192.168.56.44",
+      "repeat": 0,
+      "packets": 32,
+      "pcap_file": "trial-014.pcap",
+      "pcap_sha256": "0fc393be683a4c973c509285e14f54d648e90721a42987bb4694c8a086c59323"
+    },
+    {
+      "run_id": "trial-015",
+      "scenario": "syn-40",
+      "label": 1,
+      "source_ip": "192.168.56.45",
+      "repeat": 0,
+      "packets": 40,
+      "pcap_file": "trial-015.pcap",
+      "pcap_sha256": "36b6c280f82bf7263ab315de7884b578af858de9c90cfb84cd00c390cb623606"
+    },
+    {
+      "run_id": "trial-016",
+      "scenario": "icmp-21",
+      "label": 1,
+      "source_ip": "192.168.56.46",
+      "repeat": 0,
+      "packets": 21,
+      "pcap_file": "trial-016.pcap",
+      "pcap_sha256": "f59045f58565e75c89474d0843548e93fd7ac6d960c763e78387c30bff81ff9a"
+    },
+    {
+      "run_id": "trial-017",
+      "scenario": "icmp-32",
+      "label": 1,
+      "source_ip": "192.168.56.47",
+      "repeat": 0,
+      "packets": 32,
+      "pcap_file": "trial-017.pcap",
+      "pcap_sha256": "21feb1fab4c43ad87123b449a8ba7ca1070e012e90134dd9f8c72d8b59331c6c"
+    },
+    {
+      "run_id": "trial-018",
+      "scenario": "icmp-40",
+      "label": 1,
+      "source_ip": "192.168.56.48",
+      "repeat": 0,
+      "packets": 40,
+      "pcap_file": "trial-018.pcap",
+      "pcap_sha256": "225b0c0ca78a75318b9b4ff7e1a3c59ad386c86d1fc8b15f4c3b29ec1141e2dd"
+    },
+    {
+      "run_id": "trial-019",
+      "scenario": "slow-scan",
+      "label": 1,
+      "source_ip": "192.168.56.49",
+      "repeat": 0,
+      "packets": 10,
+      "pcap_file": "trial-019.pcap",
+      "pcap_sha256": "b3ad4f0f214cce0c86f614f967f8c85d625f371de2ca274bcc95f2d480562967"
+    },
+    {
+      "run_id": "trial-020",
+      "scenario": "sqli-other-pattern",
+      "label": 1,
+      "source_ip": "192.168.56.50",
+      "repeat": 0,
+      "packets": 8,
+      "pcap_file": "trial-020.pcap",
+      "pcap_sha256": "f3b90fc46ea9b83f1d182f77119ee8e76aa2f68663b99af607a1354c0d934c34"
+    },
+    {
+      "run_id": "trial-021",
+      "scenario": "xss-other-pattern",
+      "label": 1,
+      "source_ip": "192.168.56.51",
+      "repeat": 0,
+      "packets": 8,
+      "pcap_file": "trial-021.pcap",
+      "pcap_sha256": "b94c84d6c14c13462a63719fa7928509aef73ba9b11bf0fdae4f268d3fb1e1da"
+    },
+    {
+      "run_id": "trial-022",
+      "scenario": "normal-home",
+      "label": 0,
+      "source_ip": "192.168.56.52",
+      "repeat": 1,
+      "packets": 8,
+      "pcap_file": "trial-022.pcap",
+      "pcap_sha256": "ce2780c2ce604b67d8f7a50f4f7898d25aad835064de22f2bc6bff38a8cc3142"
+    },
+    {
+      "run_id": "trial-023",
+      "scenario": "normal-search",
+      "label": 0,
+      "source_ip": "192.168.56.53",
+      "repeat": 1,
+      "packets": 8,
+      "pcap_file": "trial-023.pcap",
+      "pcap_sha256": "4331403c17061959a5c1a8c50ac80f1890888b4a77b80a81383ae2ec49a7815f"
+    },
+    {
+      "run_id": "trial-024",
+      "scenario": "normal-union-word",
+      "label": 0,
+      "source_ip": "192.168.56.54",
+      "repeat": 1,
+      "packets": 8,
+      "pcap_file": "trial-024.pcap",
+      "pcap_sha256": "b2e1d5346e2cee8b25c83f4d0b95c90eb9897959c10a8473c51ec2a4dd4ba31a"
+    },
+    {
+      "run_id": "trial-025",
+      "scenario": "normal-encoded-text",
+      "label": 0,
+      "source_ip": "192.168.56.55",
+      "repeat": 1,
+      "packets": 8,
+      "pcap_file": "trial-025.pcap",
+      "pcap_sha256": "c0a8b50a8fca602eb0b4622d91375ff15adf2a009aada878b887aac76be7561e"
+    },
+    {
+      "run_id": "trial-026",
+      "scenario": "benign-marker",
+      "label": 0,
+      "source_ip": "192.168.56.56",
+      "repeat": 1,
+      "packets": 8,
+      "pcap_file": "trial-026.pcap",
+      "pcap_sha256": "f9b946983e5c9d7093ff48dbf1e3672457232789425a0ffdd4ce7d1075baa205"
+    },
+    {
+      "run_id": "trial-027",
+      "scenario": "benign-ping-1",
+      "label": 0,
+      "source_ip": "192.168.56.57",
+      "repeat": 1,
+      "packets": 1,
+      "pcap_file": "trial-027.pcap",
+      "pcap_sha256": "b717585b17926ecbba924a2f64913b70ad8b13064c2443270ac5b3de539f7ed3"
+    },
+    {
+      "run_id": "trial-028",
+      "scenario": "benign-ping-5",
+      "label": 0,
+      "source_ip": "192.168.56.58",
+      "repeat": 1,
+      "packets": 5,
+      "pcap_file": "trial-028.pcap",
+      "pcap_sha256": "c4f3f7ecf841402501cbdc2466e0b2a2b03f8537dc3eed0abe9949a66634bd1e"
+    },
+    {
+      "run_id": "trial-029",
+      "scenario": "benign-ping-10",
+      "label": 0,
+      "source_ip": "192.168.56.59",
+      "repeat": 1,
+      "packets": 10,
+      "pcap_file": "trial-029.pcap",
+      "pcap_sha256": "f38c1067b1cb47829263562579097fea52bd05ee71c6b5cbf4a4174c9902e3a9"
+    },
+    {
+      "run_id": "trial-030",
+      "scenario": "legitimate-http-burst",
+      "label": 0,
+      "source_ip": "192.168.56.60",
+      "repeat": 1,
+      "packets": 200,
+      "pcap_file": "trial-030.pcap",
+      "pcap_sha256": "8b654a0bc2664e52abaa484fef0cb3c85d25e1351b0745fc83750bb8e502cb50"
+    },
+    {
+      "run_id": "trial-031",
+      "scenario": "sqli-union",
+      "label": 1,
+      "source_ip": "192.168.56.61",
+      "repeat": 1,
+      "packets": 8,
+      "pcap_file": "trial-031.pcap",
+      "pcap_sha256": "1bef0291bb260fb8bf78fd2877d2a002e43c5a8680ec6a1d546f92cb0acd59ce"
+    },
+    {
+      "run_id": "trial-032",
+      "scenario": "sqli-lowercase",
+      "label": 1,
+      "source_ip": "192.168.56.62",
+      "repeat": 1,
+      "packets": 8,
+      "pcap_file": "trial-032.pcap",
+      "pcap_sha256": "5d7547c54ab9be64b28dbeb6f3178ca82eb1c0b19dd6bca4158c152fcdae8bf7"
+    },
+    {
+      "run_id": "trial-033",
+      "scenario": "xss-script",
+      "label": 1,
+      "source_ip": "192.168.56.63",
+      "repeat": 1,
+      "packets": 8,
+      "pcap_file": "trial-033.pcap",
+      "pcap_sha256": "c76ac44a4a17fcc1c6ac57aa404eab66185c835b45761cf4cdcfe88f6b8e004c"
+    },
+    {
+      "run_id": "trial-034",
+      "scenario": "xss-uppercase",
+      "label": 1,
+      "source_ip": "192.168.56.64",
+      "repeat": 1,
+      "packets": 8,
+      "pcap_file": "trial-034.pcap",
+      "pcap_sha256": "e772100fbc4827f3d23c089d7e50400714a6ef29a05787cca1ae7b194df96258"
+    },
+    {
+      "run_id": "trial-035",
+      "scenario": "syn-21",
+      "label": 1,
+      "source_ip": "192.168.56.65",
+      "repeat": 1,
+      "packets": 21,
+      "pcap_file": "trial-035.pcap",
+      "pcap_sha256": "1699d592400340fbd918b035136695d14a16ddf07e26955676356cbec613ee33"
+    },
+    {
+      "run_id": "trial-036",
+      "scenario": "syn-32",
+      "label": 1,
+      "source_ip": "192.168.56.66",
+      "repeat": 1,
+      "packets": 32,
+      "pcap_file": "trial-036.pcap",
+      "pcap_sha256": "03481a3bd18d0d8a1596ae20fa29f968bd5a9a7315e47f6e999efdaa98b47d8d"
+    },
+    {
+      "run_id": "trial-037",
+      "scenario": "syn-40",
+      "label": 1,
+      "source_ip": "192.168.56.67",
+      "repeat": 1,
+      "packets": 40,
+      "pcap_file": "trial-037.pcap",
+      "pcap_sha256": "f8a09153ed62f7a180004fa7bbbfee9750495895421a4492662352adfe767cd2"
+    },
+    {
+      "run_id": "trial-038",
+      "scenario": "icmp-21",
+      "label": 1,
+      "source_ip": "192.168.56.68",
+      "repeat": 1,
+      "packets": 21,
+      "pcap_file": "trial-038.pcap",
+      "pcap_sha256": "60132b77ef97e5e930c3d79c71d541d189041aed8fe03641940ce983f3c85b0f"
+    },
+    {
+      "run_id": "trial-039",
+      "scenario": "icmp-32",
+      "label": 1,
+      "source_ip": "192.168.56.69",
+      "repeat": 1,
+      "packets": 32,
+      "pcap_file": "trial-039.pcap",
+      "pcap_sha256": "fe8174666275464252cef93dbfe5e78b06b09551fa48da96573f988a7c1eb060"
+    },
+    {
+      "run_id": "trial-040",
+      "scenario": "icmp-40",
+      "label": 1,
+      "source_ip": "192.168.56.70",
+      "repeat": 1,
+      "packets": 40,
+      "pcap_file": "trial-040.pcap",
+      "pcap_sha256": "7234328ac51983129c9915220a83874ce4a02eeb628dbc15bcd585d0bb27951e"
+    },
+    {
+      "run_id": "trial-041",
+      "scenario": "slow-scan",
+      "label": 1,
+      "source_ip": "192.168.56.71",
+      "repeat": 1,
+      "packets": 10,
+      "pcap_file": "trial-041.pcap",
+      "pcap_sha256": "143e5dd7ed1629c181b074314fffb6f25ca2c636028ed4b0ce8ad604ddf9ee43"
+    },
+    {
+      "run_id": "trial-042",
+      "scenario": "sqli-other-pattern",
+      "label": 1,
+      "source_ip": "192.168.56.72",
+      "repeat": 1,
+      "packets": 8,
+      "pcap_file": "trial-042.pcap",
+      "pcap_sha256": "15d020d9a95e3f684f05478085223a22ae2314eff1b1a8b63d4e96bc2ddb6b78"
+    },
+    {
+      "run_id": "trial-043",
+      "scenario": "xss-other-pattern",
+      "label": 1,
+      "source_ip": "192.168.56.73",
+      "repeat": 1,
+      "packets": 8,
+      "pcap_file": "trial-043.pcap",
+      "pcap_sha256": "8716b4831bb0d1e29a70e0ebc0a227e70162b057536ad6dbf4864bef4288354c"
+    }
+  ],
+  "limitations": "Small constructed lab; repeated recipes are not independent real-world samples. Thresholds are fixed presets, not optimized on this test set."
+}

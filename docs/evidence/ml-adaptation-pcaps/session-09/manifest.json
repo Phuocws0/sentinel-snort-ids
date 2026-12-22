@@ -1,0 +1,156 @@
+{
+  "origin": "constructed-concurrent-pcap",
+  "split": "holdout",
+  "session": "session-09",
+  "seed": 20261231,
+  "labels_fixed_before_detection": true,
+  "pcap_file": "cases/mixed.pcap",
+  "pcap_sha256": "edbcc9873fe32b0d42897ceed38dfa16abc7ebbe313d0b07120894933d9931ee",
+  "packets": 809,
+  "cases": [
+    {
+      "run_id": "session-09-00",
+      "scenario": "http-browse",
+      "label": 0,
+      "source_ip": "192.168.56.174",
+      "target": "192.168.56.20",
+      "packets": 48,
+      "first_packet_utc": "2026-12-22T04:30:01.037514+00:00"
+    },
+    {
+      "run_id": "session-09-01",
+      "scenario": "http-burst",
+      "label": 0,
+      "source_ip": "192.168.56.175",
+      "target": "192.168.56.20",
+      "packets": 440,
+      "first_packet_utc": "2026-12-22T04:30:00.898421+00:00"
+    },
+    {
+      "run_id": "session-09-02",
+      "scenario": "authorized-scan",
+      "label": 0,
+      "source_ip": "192.168.56.176",
+      "target": "192.168.56.20",
+      "packets": 48,
+      "first_packet_utc": "2026-12-22T04:30:01.120302+00:00"
+    },
+    {
+      "run_id": "session-09-03",
+      "scenario": "sql-query",
+      "label": 1,
+      "source_ip": "192.168.56.177",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-22T04:30:00.569497+00:00"
+    },
+    {
+      "run_id": "session-09-04",
+      "scenario": "xss-body",
+      "label": 1,
+      "source_ip": "192.168.56.178",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-22T04:30:00.761719+00:00"
+    },
+    {
+      "run_id": "session-09-05",
+      "scenario": "code-search",
+      "label": 0,
+      "source_ip": "192.168.56.179",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-22T04:30:01.185405+00:00"
+    },
+    {
+      "run_id": "session-09-06",
+      "scenario": "normal-post",
+      "label": 0,
+      "source_ip": "192.168.56.180",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-22T04:30:00.405790+00:00"
+    },
+    {
+      "run_id": "session-09-07",
+      "scenario": "syn-rate",
+      "label": 1,
+      "source_ip": "192.168.56.181",
+      "target": "192.168.56.20",
+      "packets": 24,
+      "first_packet_utc": "2026-12-22T04:30:01.903360+00:00"
+    },
+    {
+      "run_id": "session-09-08",
+      "scenario": "sql-body",
+      "label": 1,
+      "source_ip": "192.168.56.182",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-22T04:30:01.096298+00:00"
+    },
+    {
+      "run_id": "session-09-09",
+      "scenario": "xss-query",
+      "label": 1,
+      "source_ip": "192.168.56.183",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-22T04:30:00.759615+00:00"
+    },
+    {
+      "run_id": "session-09-10",
+      "scenario": "authorized-probe",
+      "label": 0,
+      "source_ip": "192.168.56.184",
+      "target": "192.168.56.20",
+      "packets": 3,
+      "first_packet_utc": "2026-12-22T04:30:01.510439+00:00"
+    },
+    {
+      "run_id": "session-09-11",
+      "scenario": "normal-get",
+      "label": 0,
+      "source_ip": "192.168.56.185",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-22T04:30:01.747249+00:00"
+    },
+    {
+      "run_id": "session-09-12",
+      "scenario": "slow-scan",
+      "label": 1,
+      "source_ip": "192.168.56.186",
+      "target": "192.168.56.20",
+      "packets": 40,
+      "first_packet_utc": "2026-12-22T04:30:01.834539+00:00"
+    },
+    {
+      "run_id": "session-09-13",
+      "scenario": "port-scan",
+      "label": 1,
+      "source_ip": "192.168.56.187",
+      "target": "192.168.56.20",
+      "packets": 74,
+      "first_packet_utc": "2026-12-22T04:30:00.902548+00:00"
+    },
+    {
+      "run_id": "session-09-14",
+      "scenario": "benign-ping",
+      "label": 0,
+      "source_ip": "192.168.56.188",
+      "target": "192.168.56.20",
+      "packets": 48,
+      "first_packet_utc": "2026-12-22T04:30:00.916152+00:00"
+    },
+    {
+      "run_id": "session-09-15",
+      "scenario": "icmp-rate",
+      "label": 1,
+      "source_ip": "192.168.56.189",
+      "target": "192.168.56.20",
+      "packets": 28,
+      "first_packet_utc": "2026-12-22T04:30:00.530118+00:00"
+    }
+  ]
+}

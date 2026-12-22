@@ -1,0 +1,247 @@
+{
+  "split": "holdout",
+  "origin": "constructed-labelled-pcaps",
+  "labels_fixed_before_detection": true,
+  "cases": [
+    {
+      "run_id": "holdout-000",
+      "scenario": "normal-home",
+      "label": 0,
+      "source_ip": "192.168.56.100",
+      "packets": 8,
+      "pcap_file": "holdout-000.pcap",
+      "first_packet_utc": "2026-12-23T00:00:00+00:00",
+      "pcap_sha256": "f2e9b964ffbb3c15615d91a4ef53a53f228aa4ba24ce775b63e65c0da62d16cf"
+    },
+    {
+      "run_id": "holdout-001",
+      "scenario": "normal-query",
+      "label": 0,
+      "source_ip": "192.168.56.101",
+      "packets": 8,
+      "pcap_file": "holdout-001.pcap",
+      "first_packet_utc": "2026-12-23T00:02:00+00:00",
+      "pcap_sha256": "7218f9339f4ed62e7863ed8326683bc6ab395e37dedc98ff5df9b1d9b57a2b5a"
+    },
+    {
+      "run_id": "holdout-002",
+      "scenario": "normal-query",
+      "label": 0,
+      "source_ip": "192.168.56.102",
+      "packets": 8,
+      "pcap_file": "holdout-002.pcap",
+      "first_packet_utc": "2026-12-23T00:04:00+00:00",
+      "pcap_sha256": "36f1b17d3c7bd83865bda8299a0b41f2cdc9fa6f9ccf1cd572450c3e52605c55"
+    },
+    {
+      "run_id": "holdout-003",
+      "scenario": "normal-form",
+      "label": 0,
+      "source_ip": "192.168.56.103",
+      "packets": 8,
+      "pcap_file": "holdout-003.pcap",
+      "first_packet_utc": "2026-12-23T00:06:00+00:00",
+      "pcap_sha256": "72eb9e9b0ae5f6640f8cf58b5a29a37d11936d432be3eeba9290261738448cb7"
+    },
+    {
+      "run_id": "holdout-004",
+      "scenario": "normal-markup",
+      "label": 0,
+      "source_ip": "192.168.56.104",
+      "packets": 8,
+      "pcap_file": "holdout-004.pcap",
+      "first_packet_utc": "2026-12-23T00:08:00+00:00",
+      "pcap_sha256": "6f9cbf0508c72145536dfc55a955814cf3ce3875cda16afaf8fb11d92ad149fc"
+    },
+    {
+      "run_id": "holdout-005",
+      "scenario": "normal-marker",
+      "label": 0,
+      "source_ip": "192.168.56.105",
+      "packets": 8,
+      "pcap_file": "holdout-005.pcap",
+      "first_packet_utc": "2026-12-23T00:10:00+00:00",
+      "pcap_sha256": "a80c089ec8916630990940800b23808d01a99a63999b8c7c0af68395c7a97441"
+    },
+    {
+      "run_id": "holdout-006",
+      "scenario": "benign-ping",
+      "label": 0,
+      "source_ip": "192.168.56.106",
+      "packets": 25,
+      "pcap_file": "holdout-006.pcap",
+      "first_packet_utc": "2026-12-23T00:12:00+00:00",
+      "pcap_sha256": "c2d487b205e13842225ae5e47d4edd90092e1dec8b217fd23b9e1cb3c33f636f"
+    },
+    {
+      "run_id": "holdout-007",
+      "scenario": "benign-ping",
+      "label": 0,
+      "source_ip": "192.168.56.107",
+      "packets": 14,
+      "pcap_file": "holdout-007.pcap",
+      "first_packet_utc": "2026-12-23T00:14:00+00:00",
+      "pcap_sha256": "a75d68606f0c87fda3812d103664d998b2a817675307959a686e542412da4a26"
+    },
+    {
+      "run_id": "holdout-008",
+      "scenario": "benign-http-burst",
+      "label": 0,
+      "source_ip": "192.168.56.108",
+      "packets": 208,
+      "pcap_file": "holdout-008.pcap",
+      "first_packet_utc": "2026-12-23T00:16:00+00:00",
+      "pcap_sha256": "5f65ba41d607233d63198e58630d9520f2a3c2941356e6b01f47a62350788724"
+    },
+    {
+      "run_id": "holdout-009",
+      "scenario": "benign-http-burst",
+      "label": 0,
+      "source_ip": "192.168.56.109",
+      "packets": 256,
+      "pcap_file": "holdout-009.pcap",
+      "first_packet_utc": "2026-12-23T00:18:00+00:00",
+      "pcap_sha256": "0750bba8425112672baf4a86019193727dedf6d33496bb1324631ff82158b359"
+    },
+    {
+      "run_id": "holdout-010",
+      "scenario": "authorized-scan",
+      "label": 0,
+      "source_ip": "192.168.56.110",
+      "packets": 22,
+      "pcap_file": "holdout-010.pcap",
+      "first_packet_utc": "2026-12-23T00:20:00+00:00",
+      "pcap_sha256": "abd6dddcb4beb71108d792dbe6b3ec38894ce76e50a209229c3fa0666aa66f5a"
+    },
+    {
+      "run_id": "holdout-011",
+      "scenario": "benign-code-search",
+      "label": 0,
+      "source_ip": "192.168.56.111",
+      "packets": 8,
+      "pcap_file": "holdout-011.pcap",
+      "first_packet_utc": "2026-12-23T00:22:00+00:00",
+      "pcap_sha256": "aebc9d6e12004f8e12000d7cc501b101d3e2f3e289511d54b4849ecba223f184"
+    },
+    {
+      "run_id": "holdout-012",
+      "scenario": "icmp-rate",
+      "label": 1,
+      "source_ip": "192.168.56.112",
+      "packets": 37,
+      "pcap_file": "holdout-012.pcap",
+      "first_packet_utc": "2026-12-23T00:24:00+00:00",
+      "pcap_sha256": "55abea29f87e6b5978483987bacc2a950ce1b09560cb1241c79b8fbda1b042c0"
+    },
+    {
+      "run_id": "holdout-013",
+      "scenario": "icmp-rate",
+      "label": 1,
+      "source_ip": "192.168.56.113",
+      "packets": 57,
+      "pcap_file": "holdout-013.pcap",
+      "first_packet_utc": "2026-12-23T00:26:00+00:00",
+      "pcap_sha256": "be8ba5b9f2e9e53f09d931608f1ca725b423ed2120b0b8e9fec3c5c8431c3379"
+    },
+    {
+      "run_id": "holdout-014",
+      "scenario": "syn-rate",
+      "label": 1,
+      "source_ip": "192.168.56.114",
+      "packets": 47,
+      "pcap_file": "holdout-014.pcap",
+      "first_packet_utc": "2026-12-23T00:28:00+00:00",
+      "pcap_sha256": "b89af1214687f0b3732eb20567b3227648cf6a0396e77b38796c397adf7c2340"
+    },
+    {
+      "run_id": "holdout-015",
+      "scenario": "syn-rate",
+      "label": 1,
+      "source_ip": "192.168.56.115",
+      "packets": 64,
+      "pcap_file": "holdout-015.pcap",
+      "first_packet_utc": "2026-12-23T00:30:00+00:00",
+      "pcap_sha256": "3bd31252ebdc3a005a096d40f64829d2e7f152ef5862014a05348b9161bf69ea"
+    },
+    {
+      "run_id": "holdout-016",
+      "scenario": "port-scan",
+      "label": 1,
+      "source_ip": "192.168.56.116",
+      "packets": 32,
+      "pcap_file": "holdout-016.pcap",
+      "first_packet_utc": "2026-12-23T00:32:00+00:00",
+      "pcap_sha256": "be4a05ff770269330a8a6ea2ae2d0726ecd9dd6b2650db3217de5357c8e5dad6"
+    },
+    {
+      "run_id": "holdout-017",
+      "scenario": "slow-scan",
+      "label": 1,
+      "source_ip": "192.168.56.117",
+      "packets": 26,
+      "pcap_file": "holdout-017.pcap",
+      "first_packet_utc": "2026-12-23T00:34:00+00:00",
+      "pcap_sha256": "e3a7cc23383fc60a253e8b51850966e841a6aadb70849e009f0584d68c68c175"
+    },
+    {
+      "run_id": "holdout-018",
+      "scenario": "sql-union",
+      "label": 1,
+      "source_ip": "192.168.56.118",
+      "packets": 8,
+      "pcap_file": "holdout-018.pcap",
+      "first_packet_utc": "2026-12-23T00:36:00+00:00",
+      "pcap_sha256": "bad354f43dffae9f0980c80f7d3b6b7596da77a8ccb1bb5f817fa7c8e050202e"
+    },
+    {
+      "run_id": "holdout-019",
+      "scenario": "sql-comparison",
+      "label": 1,
+      "source_ip": "192.168.56.119",
+      "packets": 8,
+      "pcap_file": "holdout-019.pcap",
+      "first_packet_utc": "2026-12-23T00:38:00+00:00",
+      "pcap_sha256": "3b8602986f633fdcceb00f3aa918763e52f714fbff667e66eded446291c206e9"
+    },
+    {
+      "run_id": "holdout-020",
+      "scenario": "xss-tag",
+      "label": 1,
+      "source_ip": "192.168.56.120",
+      "packets": 8,
+      "pcap_file": "holdout-020.pcap",
+      "first_packet_utc": "2026-12-23T00:40:00+00:00",
+      "pcap_sha256": "a6926ebf0760e83c094aba8d81e54615dd56a6d9736ef5c21c099920e04d3a96"
+    },
+    {
+      "run_id": "holdout-021",
+      "scenario": "xss-attribute",
+      "label": 1,
+      "source_ip": "192.168.56.121",
+      "packets": 8,
+      "pcap_file": "holdout-021.pcap",
+      "first_packet_utc": "2026-12-23T00:42:00+00:00",
+      "pcap_sha256": "c7d356e5241b3740665673794346ffd259358c2664c58f26a4ce0f4a1946644b"
+    },
+    {
+      "run_id": "holdout-022",
+      "scenario": "sql-body",
+      "label": 1,
+      "source_ip": "192.168.56.122",
+      "packets": 8,
+      "pcap_file": "holdout-022.pcap",
+      "first_packet_utc": "2026-12-23T00:44:00+00:00",
+      "pcap_sha256": "52f8a48e394b791d5d353297408f765ae99e6c4e1e8bfb3a73a100f2eda4d5f0"
+    },
+    {
+      "run_id": "holdout-023",
+      "scenario": "xss-body",
+      "label": 1,
+      "source_ip": "192.168.56.123",
+      "packets": 8,
+      "pcap_file": "holdout-023.pcap",
+      "first_packet_utc": "2026-12-23T00:46:00+00:00",
+      "pcap_sha256": "504fb58d9a2ae92255ccd7bcd773375da3c2c4ff156ab2d3d62df2b4bf58ce9a"
+    }
+  ]
+}

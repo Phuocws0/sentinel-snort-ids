@@ -1,0 +1,66 @@
+--------------------------------------------------
+o")~   Snort++ 3.10.0.0
+--------------------------------------------------
+Loading /work/sensor/snort.lua:
+Loading /home/snorty/snort3/etc/snort/snort_defaults.lua:
+Finished /home/snorty/snort3/etc/snort/snort_defaults.lua:
+	alert_json
+	host_cache
+	binder
+	http_inspect
+	stream_udp
+	stream_tcp
+	stream_icmp
+	stream_ip
+	trace
+	active
+	daq
+	decode
+	host_tracker
+	hosts
+	network
+	packets
+	process
+	search_engine
+	so_proxy
+	stream
+	ips
+	output
+	alerts
+Finished /work/sensor/snort.lua:
+Loading rule args:
+Loading /experiment.rules:
+Finished /experiment.rules:
+Finished rule args:
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               0       4       0       4    /work/sensor/snort.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 4
+               text rules: 4
+            option chains: 4
+            chain headers: 3
+--------------------------------------------------
+port rule counts
+             tcp     udp    icmp      ip
+     any       1       0       1       0
+   total       1       0       1       0
+--------------------------------------------------
+service rule counts          to-srv  to-cli
+                     http:        2       0
+                    http2:        2       0
+                    http3:        2       0
+                    total:        6       0
+--------------------------------------------------
+fast pattern groups
+                to_server: 3
+--------------------------------------------------
+search engine (ac_bnfa)
+        fast pattern only: 6
+--------------------------------------------------
+pcap DAQ configured to passive.
+
+Snort successfully validated the configuration (with 0 warnings).
+o")~   Snort exiting

@@ -1,0 +1,13 @@
+{
+  "name": "sentinel-dashboard-tests",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Optional DOM integration tests; app itself has no Node build step",
+  "scripts": {
+    "test": "node --test tests/dashboard.test.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "jsdom": "^27.0.0"
+  }
+}

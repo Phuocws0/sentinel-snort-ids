@@ -1,0 +1,132 @@
+--------------------------------------------------
+o")~   Snort++ 3.10.0.0
+--------------------------------------------------
+Loading /work/sensor/snort-c.lua:
+Loading sensor/snort.lua:
+Loading /home/snorty/snort3/etc/snort/snort_defaults.lua:
+Finished /home/snorty/snort3/etc/snort/snort_defaults.lua:
+Finished sensor/snort.lua:
+	trace
+	ips
+	daq
+	host_tracker
+	active
+	alerts
+	decode
+	host_cache
+	output
+	hosts
+	network
+	packets
+	process
+	search_engine
+	so_proxy
+	port_scan
+	alert_json
+	stream
+	stream_ip
+	stream_icmp
+	stream_tcp
+	stream_udp
+	http_inspect
+	binder
+Finished /work/sensor/snort-c.lua:
+Loading rule args:
+Loading /work/sensor/improved.rules:
+Finished /work/sensor/improved.rules:
+Finished rule args:
+--------------------------------------------------
+pcre counts
+               pcre_rules: 6
+              pcre_native: 6
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               0     651       0     651    /work/sensor/snort-c.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 651
+               text rules: 11
+            builtin rules: 640
+            option chains: 651
+            chain headers: 4
+--------------------------------------------------
+port rule counts
+             tcp     udp    icmp      ip
+     any     641       0       1       0
+   total     641       0       1       0
+--------------------------------------------------
+service rule counts          to-srv  to-cli
+                     http:        9       0
+                    http2:        9       0
+                    http3:        9       0
+                    total:       27       0
+--------------------------------------------------
+fast pattern groups
+                to_server: 6
+--------------------------------------------------
+search engine (ac_bnfa)
+                instances: 6
+                 patterns: 27
+            pattern chars: 141
+               num states: 135
+         num match states: 27
+             memory scale: KB
+             total memory: 11.3115
+           pattern memory: 1.18652
+        match list memory: 1.89844
+        transition memory: 7.47656
+        fast pattern only: 1
+--------------------------------------------------
+pcap DAQ configured to read-file.
+Commencing packet processing
+Retry queue interval is: 200 ms
+++ [0] /results/diagnostic-slow-scan.pcap
+-- [0] /results/diagnostic-slow-scan.pcap
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                    pcaps: 1
+                 received: 22
+                 analyzed: 22
+                    allow: 22
+                 rx_bytes: 1188
+--------------------------------------------------
+codec
+                    total: 22          	(100.000%)
+                      eth: 22          	(100.000%)
+                     ipv4: 22          	(100.000%)
+                      tcp: 22          	(100.000%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+binder
+              raw_packets: 22
+                 no_match: 22
+                 inspects: 22
+--------------------------------------------------
+detection
+                 analyzed: 22
+               hard_evals: 22
+                   alerts: 1
+             total_alerts: 1
+                   logged: 1
+--------------------------------------------------
+ips_actions
+                    alert: 1
+--------------------------------------------------
+port_scan
+                  packets: 22
+                 trackers: 4
+--------------------------------------------------
+search_engine
+     non_qualified_events: 22
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+timing
+                  runtime: 00:00:00
+                  seconds: 0.032571
+                 pkts/sec: 675
+o")~   Snort exiting

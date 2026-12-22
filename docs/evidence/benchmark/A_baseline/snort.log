@@ -1,0 +1,304 @@
+--------------------------------------------------
+o")~   Snort++ 3.10.0.0
+--------------------------------------------------
+Loading /work/sensor/snort.lua:
+Loading /home/snorty/snort3/etc/snort/snort_defaults.lua:
+Finished /home/snorty/snort3/etc/snort/snort_defaults.lua:
+	packets
+	process
+	search_engine
+	so_proxy
+	stream
+	stream_ip
+	stream_icmp
+	stream_tcp
+	stream_udp
+	http_inspect
+	alert_json
+	trace
+	output
+	ips
+	binder
+	decode
+	active
+	alerts
+	daq
+	host_cache
+	host_tracker
+	hosts
+	network
+Finished /work/sensor/snort.lua:
+Loading rule args:
+Loading /work/sensor/baseline.rules:
+Finished /work/sensor/baseline.rules:
+Finished rule args:
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               0       4       0       4    /work/sensor/snort.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 4
+               text rules: 4
+            option chains: 4
+            chain headers: 3
+--------------------------------------------------
+port rule counts
+             tcp     udp    icmp      ip
+     any       1       0       1       0
+   total       1       0       1       0
+--------------------------------------------------
+service rule counts          to-srv  to-cli
+                     http:        2       0
+                    http2:        2       0
+                    http3:        2       0
+                    total:        6       0
+--------------------------------------------------
+fast pattern groups
+                to_server: 3
+--------------------------------------------------
+search engine (ac_bnfa)
+                instances: 3
+                 patterns: 6
+            pattern chars: 39
+               num states: 39
+         num match states: 6
+             memory scale: KB
+             total memory: 4.55859
+           pattern memory: 0.269531
+        match list memory: 0.492188
+        transition memory: 3.42188
+        fast pattern only: 6
+--------------------------------------------------
+pcap DAQ configured to read-file.
+Commencing packet processing
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-000.pcap
+-- [0] /results/cases/trial-000.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-001.pcap
+-- [0] /results/cases/trial-001.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-002.pcap
+-- [0] /results/cases/trial-002.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-003.pcap
+-- [0] /results/cases/trial-003.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-004.pcap
+-- [0] /results/cases/trial-004.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-005.pcap
+-- [0] /results/cases/trial-005.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-006.pcap
+-- [0] /results/cases/trial-006.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-007.pcap
+-- [0] /results/cases/trial-007.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-008.pcap
+-- [0] /results/cases/trial-008.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-009.pcap
+-- [0] /results/cases/trial-009.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-010.pcap
+-- [0] /results/cases/trial-010.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-011.pcap
+-- [0] /results/cases/trial-011.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-012.pcap
+-- [0] /results/cases/trial-012.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-013.pcap
+-- [0] /results/cases/trial-013.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-014.pcap
+-- [0] /results/cases/trial-014.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-015.pcap
+-- [0] /results/cases/trial-015.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-016.pcap
+-- [0] /results/cases/trial-016.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-017.pcap
+-- [0] /results/cases/trial-017.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-018.pcap
+-- [0] /results/cases/trial-018.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-019.pcap
+-- [0] /results/cases/trial-019.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-020.pcap
+-- [0] /results/cases/trial-020.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-021.pcap
+-- [0] /results/cases/trial-021.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-022.pcap
+-- [0] /results/cases/trial-022.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-023.pcap
+-- [0] /results/cases/trial-023.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-024.pcap
+-- [0] /results/cases/trial-024.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-025.pcap
+-- [0] /results/cases/trial-025.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-026.pcap
+-- [0] /results/cases/trial-026.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-027.pcap
+-- [0] /results/cases/trial-027.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-028.pcap
+-- [0] /results/cases/trial-028.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-029.pcap
+-- [0] /results/cases/trial-029.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-030.pcap
+-- [0] /results/cases/trial-030.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-031.pcap
+-- [0] /results/cases/trial-031.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-032.pcap
+-- [0] /results/cases/trial-032.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-033.pcap
+-- [0] /results/cases/trial-033.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-034.pcap
+-- [0] /results/cases/trial-034.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-035.pcap
+-- [0] /results/cases/trial-035.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-036.pcap
+-- [0] /results/cases/trial-036.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-037.pcap
+-- [0] /results/cases/trial-037.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-038.pcap
+-- [0] /results/cases/trial-038.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-039.pcap
+-- [0] /results/cases/trial-039.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-040.pcap
+-- [0] /results/cases/trial-040.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-041.pcap
+-- [0] /results/cases/trial-041.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-042.pcap
+-- [0] /results/cases/trial-042.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/cases/trial-043.pcap
+-- [0] /results/cases/trial-043.pcap
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                    pcaps: 44
+                 received: 1000
+                 analyzed: 1000
+                    allow: 1000
+                 rx_bytes: 61790
+--------------------------------------------------
+codec
+                    total: 1000        	(100.000%)
+                      eth: 1000        	(100.000%)
+                    icmp4: 218         	( 21.800%)
+                     ipv4: 1000        	(100.000%)
+                      tcp: 782         	( 78.200%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+ac_bnfa
+                 searches: 72
+                  matches: 10
+                    bytes: 534
+--------------------------------------------------
+binder
+              raw_packets: 278
+                new_flows: 84
+                 no_match: 218
+                 inspects: 362
+--------------------------------------------------
+detection
+                 analyzed: 1000
+               hard_evals: 1072
+             pdu_searches: 72
+                   alerts: 506
+             total_alerts: 506
+                   logged: 506
+                buf_dumps: 10
+--------------------------------------------------
+http_inspect
+                    flows: 72
+                    scans: 360
+              reassembles: 360
+              inspections: 360
+                 requests: 72
+                responses: 72
+             get_requests: 72
+       uri_normalizations: 16
+  max_concurrent_sessions: 1
+              total_bytes: 6490
+--------------------------------------------------
+ips_actions
+                    alert: 506
+--------------------------------------------------
+search_engine
+               max_queued: 1
+            total_flushed: 10
+            total_inserts: 10
+             total_unique: 10
+     non_qualified_events: 576
+         qualified_events: 506
+--------------------------------------------------
+stream
+                    flows: 84
+             total_prunes: 72
+            closed_prunes: 72
+--------------------------------------------------
+stream_icmp
+                 sessions: 12
+                      max: 1
+                  created: 12
+                 released: 12
+--------------------------------------------------
+stream_tcp
+                 sessions: 72
+                      max: 25
+                  created: 72
+                 released: 72
+             instantiated: 72
+                   setups: 72
+         syn_ack_trackers: 72
+              segs_queued: 144
+            segs_released: 144
+                segs_used: 144
+          rebuilt_packets: 360
+            rebuilt_bytes: 7354
+                 syn_acks: 72
+                     fins: 144
+                 max_segs: 1
+                max_bytes: 98
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+timing
+                  runtime: 00:00:01
+                  seconds: 1.067630
+                 pkts/sec: 937
+o")~   Snort exiting

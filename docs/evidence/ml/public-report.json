@@ -1,0 +1,286 @@
+{
+  "origin": "public-labelled-flow-csv",
+  "source_url": "https://intrusion-detection.distrinet-research.be/CNS2022/Datasets/CICIDS2017_improved.zip",
+  "archive_sha256": "97fdb91d339e2d8cf5627f981b831e5e7e400b981c58181c451a38fd03c48883",
+  "archive_bytes": 343549013,
+  "measured_utc": "2026-12-22T05:55:21.965642+00:00",
+  "features": [
+    "Protocol",
+    "Flow Duration",
+    "Total Fwd Packet",
+    "Total Bwd packets",
+    "Total Length of Fwd Packet",
+    "Total Length of Bwd Packet",
+    "Fwd Packet Length Max",
+    "Bwd Packet Length Max",
+    "FIN Flag Count",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count",
+    "ACK Flag Count",
+    "ICMP Type"
+  ],
+  "label_policy": "BENIGN = 0, all other publisher labels (including Attempted) = 1. Intent indicator, not exploit success.",
+  "split": {
+    "train": [
+      "monday.csv",
+      "tuesday.csv",
+      "wednesday.csv",
+      "thursday.csv"
+    ],
+    "test": [
+      "friday.csv"
+    ],
+    "sampling": "deterministic reservoir per raw label/day",
+    "benign_cap": 40000,
+    "attack_label_cap": 15000,
+    "seed": 42,
+    "train_audit": [
+      {
+        "day": "monday.csv",
+        "rows": 371624,
+        "invalid": 0,
+        "unsupported_protocol": 305,
+        "valid_by_label": {
+          "BENIGN": 371319
+        },
+        "sampled_by_label": {
+          "BENIGN": 40000
+        }
+      },
+      {
+        "day": "tuesday.csv",
+        "rows": 322078,
+        "invalid": 0,
+        "unsupported_protocol": 311,
+        "valid_by_label": {
+          "BENIGN": 314795,
+          "FTP-Patator - Attempted": 12,
+          "FTP-Patator": 3972,
+          "SSH-Patator": 2961,
+          "SSH-Patator - Attempted": 27
+        },
+        "sampled_by_label": {
+          "BENIGN": 40000,
+          "FTP-Patator": 3972,
+          "FTP-Patator - Attempted": 12,
+          "SSH-Patator": 2961,
+          "SSH-Patator - Attempted": 27
+        }
+      },
+      {
+        "day": "wednesday.csv",
+        "rows": 496641,
+        "invalid": 0,
+        "unsupported_protocol": 318,
+        "valid_by_label": {
+          "BENIGN": 318802,
+          "DoS Slowloris": 3859,
+          "DoS Slowloris - Attempted": 1847,
+          "DoS Slowhttptest": 1740,
+          "DoS Slowhttptest - Attempted": 3368,
+          "DoS Hulk": 158468,
+          "DoS Hulk - Attempted": 581,
+          "DoS GoldenEye": 7567,
+          "Heartbleed": 11,
+          "DoS GoldenEye - Attempted": 80
+        },
+        "sampled_by_label": {
+          "BENIGN": 40000,
+          "DoS GoldenEye": 7567,
+          "DoS GoldenEye - Attempted": 80,
+          "DoS Hulk": 15000,
+          "DoS Hulk - Attempted": 581,
+          "DoS Slowhttptest": 1740,
+          "DoS Slowhttptest - Attempted": 3368,
+          "DoS Slowloris": 3859,
+          "DoS Slowloris - Attempted": 1847,
+          "Heartbleed": 11
+        }
+      },
+      {
+        "day": "thursday.csv",
+        "rows": 362076,
+        "invalid": 0,
+        "unsupported_protocol": 281,
+        "valid_by_label": {
+          "BENIGN": 287891,
+          "Web Attack - Brute Force - Attempted": 1292,
+          "Web Attack - Brute Force": 73,
+          "Infiltration - Attempted": 45,
+          "Infiltration": 36,
+          "Infiltration - Portscan": 71767,
+          "Web Attack - XSS - Attempted": 655,
+          "Web Attack - XSS": 18,
+          "Web Attack - SQL Injection - Attempted": 5,
+          "Web Attack - SQL Injection": 13
+        },
+        "sampled_by_label": {
+          "BENIGN": 40000,
+          "Infiltration": 36,
+          "Infiltration - Attempted": 45,
+          "Infiltration - Portscan": 15000,
+          "Web Attack - Brute Force": 73,
+          "Web Attack - Brute Force - Attempted": 1292,
+          "Web Attack - SQL Injection": 13,
+          "Web Attack - SQL Injection - Attempted": 5,
+          "Web Attack - XSS": 18,
+          "Web Attack - XSS - Attempted": 655
+        }
+      }
+    ],
+    "test_audit": [
+      {
+        "day": "friday.csv",
+        "rows": 547557,
+        "invalid": 0,
+        "unsupported_protocol": 295,
+        "valid_by_label": {
+          "BENIGN": 288251,
+          "Botnet - Attempted": 4067,
+          "Botnet": 736,
+          "Portscan": 159064,
+          "DDoS": 95144
+        }
+      }
+    ],
+    "train_labels": {
+      "0": 160000,
+      "1": 58162
+    }
+  },
+  "model": {
+    "name": "Random Forest",
+    "parameters": {
+      "n_estimators": 80,
+      "max_depth": 14,
+      "min_samples_leaf": 4,
+      "class_weight": "balanced_subsample",
+      "max_samples": 0.7,
+      "n_jobs": 2,
+      "random_state": 42
+    },
+    "threshold": 0.5,
+    "sha256": "b5aaa47b045d18bb2ab57d9e92aee49cf3863deb413d04bf10ab554295c892cc",
+    "bytes": 1473311,
+    "versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0"
+    },
+    "python": "3.14.4"
+  },
+  "metrics": {
+    "n": 547262,
+    "tp": 258063,
+    "fp": 5224,
+    "tn": 283027,
+    "fn": 948,
+    "precision": 0.9801585342231102,
+    "recall": 0.9963399237870206,
+    "f1": 0.988182991319132,
+    "fpr": 0.018123094108953654,
+    "accuracy": 0.9887220380731715
+  },
+  "per_label": [
+    {
+      "day": "friday.csv",
+      "label": "BENIGN",
+      "actual": 0,
+      "predicted_benign": 283027,
+      "predicted_attack": 5224
+    },
+    {
+      "day": "friday.csv",
+      "label": "Botnet",
+      "actual": 1,
+      "predicted_benign": 736,
+      "predicted_attack": 0
+    },
+    {
+      "day": "friday.csv",
+      "label": "Botnet - Attempted",
+      "actual": 1,
+      "predicted_benign": 11,
+      "predicted_attack": 4056
+    },
+    {
+      "day": "friday.csv",
+      "label": "DDoS",
+      "actual": 1,
+      "predicted_benign": 55,
+      "predicted_attack": 95089
+    },
+    {
+      "day": "friday.csv",
+      "label": "Portscan",
+      "actual": 1,
+      "predicted_benign": 146,
+      "predicted_attack": 158918
+    }
+  ],
+  "counts_sha256": "b22f5cce7b25f175ee727b90c03f8147630bd266650e1ba975ec17b62bc51f59",
+  "predictions_sha256": "4f6e2c1f9a858e96db9d478b65e99ce8171bfc504364c9f2c0f73735c187ff37",
+  "importance": [
+    {
+      "feature": "Bwd Packet Length Max",
+      "importance": 0.1523331378279074
+    },
+    {
+      "feature": "Protocol",
+      "importance": 0.1386981240572866
+    },
+    {
+      "feature": "SYN Flag Count",
+      "importance": 0.1073038996180945
+    },
+    {
+      "feature": "ACK Flag Count",
+      "importance": 0.08413289916857379
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "importance": 0.08141541447410773
+    },
+    {
+      "feature": "Total Length of Bwd Packet",
+      "importance": 0.07938366882120715
+    },
+    {
+      "feature": "FIN Flag Count",
+      "importance": 0.07588339199159601
+    },
+    {
+      "feature": "RST Flag Count",
+      "importance": 0.06514601724983231
+    },
+    {
+      "feature": "PSH Flag Count",
+      "importance": 0.061128482522367245
+    },
+    {
+      "feature": "Total Bwd packets",
+      "importance": 0.05515315630973962
+    },
+    {
+      "feature": "Total Length of Fwd Packet",
+      "importance": 0.04150974282798758
+    },
+    {
+      "feature": "Flow Duration",
+      "importance": 0.030121137384403668
+    },
+    {
+      "feature": "Total Fwd Packet",
+      "importance": 0.027665932010115912
+    },
+    {
+      "feature": "ICMP Type",
+      "importance": 0.00012499573678053782
+    }
+  ],
+  "fit_seconds": 5.379,
+  "model_inference_seconds": 1.197,
+  "limitations": "Chronological day split; Friday test is unsampled except rejected unsupported/invalid flows. Test attack families may differ from training. Identifiers/IP/ports/timestamps/labels excluded from features. Different traffic and extraction pipeline limit generalization."
+}

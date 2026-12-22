@@ -1,0 +1,9 @@
+{
+  "config": "Snort_C",
+  "rules": "sensor/improved.rules",
+  "rule_sha256": "fb016f4f701e89d211e4d19e8d92e69c0d9da3b8b0da448c8e94a9fee2736019",
+  "lua": "snort-c.lua",
+  "lua_sha256": "f0a503f58ea022eaabada33cadbda46607acb268ae0a4efcea53071016e1364c",
+  "alert_sha256": "1fa1ff430d745fe20d5daf65318776a6d40ecdaa3a3021f10c3e06a611a95782",
+  "alert_count": 33
+}

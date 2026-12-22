@@ -1,0 +1,6 @@
+day,label,actual,predicted_benign,predicted_attack
+friday.csv,BENIGN,0,283027,5224
+friday.csv,Botnet,1,736,0
+friday.csv,Botnet - Attempted,1,11,4056
+friday.csv,DDoS,1,55,95089
+friday.csv,Portscan,1,146,158918

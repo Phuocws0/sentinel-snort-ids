@@ -1,0 +1,9 @@
+[project]
+name = "sentinel-snort-lab"
+version = "0.1.0"
+description = "Local Snort IDS monitoring, correlation and experiment workbench"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

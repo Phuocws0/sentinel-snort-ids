@@ -1,0 +1,27 @@
+{
+  "verified_utc": "2026-11-30T16:45:03.616352+00:00",
+  "origin": "controlled-live-network",
+  "network": "internal Docker bridge 172.30.86.0/24",
+  "published_ports": [],
+  "sensor_version": "Snort++ 3.10.0.0",
+  "capture_packets": 264,
+  "alerts": 31,
+  "observed_sids": [
+    1000001,
+    1000002,
+    1000003,
+    1000004,
+    1000005
+  ],
+  "pcap_sha256": "d0815fc52f0a15ff5470126cc6d7b6b40def4258b885e2b5e6dff6b8a75d72b9",
+  "alerts_sha256": "22ac3cf2928dc0d45bf9ee34084ce7cef37f3d9ce17e9a8e6395457a36505c4a",
+  "checksum_mode": "none, capture offload in lab container",
+  "limitations": "Controlled live lab, not public network or evidence of exploitation success.",
+  "import_result": {
+    "accepted": 31,
+    "duplicates": 0,
+    "rejected": 0,
+    "errors": [],
+    "sha256": "22ac3cf2928dc0d45bf9ee34084ce7cef37f3d9ce17e9a8e6395457a36505c4a"
+  }
+}

@@ -1,0 +1,144 @@
+[
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-00",
+    "first_alert_utc": "2026-12-22T00:00:03.008897+00:00",
+    "seconds_from_first_packet": 1.692266,
+    "matching_alerts": 47,
+    "rules": [
+      "1:1000002:2"
+    ]
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-01",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-02",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-03",
+    "first_alert_utc": "2026-12-22T00:00:01.834415+00:00",
+    "seconds_from_first_packet": 0.013612,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000010:1"
+    ]
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-04",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-05",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-06",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-07",
+    "first_alert_utc": "2026-12-22T00:00:06.124325+00:00",
+    "seconds_from_first_packet": 5.575048,
+    "matching_alerts": 24,
+    "rules": [
+      "1:1000002:2"
+    ]
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-08",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-09",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-10",
+    "first_alert_utc": "2026-12-22T00:00:01.209835+00:00",
+    "seconds_from_first_packet": 0.025063,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000013:1"
+    ]
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-11",
+    "first_alert_utc": "2026-12-22T00:00:05.020385+00:00",
+    "seconds_from_first_packet": 4.7025,
+    "matching_alerts": 49,
+    "rules": [
+      "1:1000001:2"
+    ]
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-12",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-13",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-14",
+    "first_alert_utc": "2026-12-22T00:00:01.116143+00:00",
+    "seconds_from_first_packet": 0.022979,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000004:2"
+    ]
+  },
+  {
+    "config": "Snort_C",
+    "run_id": "session-00-15",
+    "first_alert_utc": "2026-12-22T00:00:01.460361+00:00",
+    "seconds_from_first_packet": 0.021885,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000015:1"
+    ]
+  }
+]

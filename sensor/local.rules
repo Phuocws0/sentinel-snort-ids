@@ -1,0 +1,7 @@
+# Snort 3 — educational local rules; alert-only, not production coverage.
+# SYN/ICMP thresholds are lab values, not proof of malicious intent.
+alert icmp any any -> $HOME_NET any (msg:"LAB ICMP echo rate exceeded"; itype:8; detection_filter:track by_src,count 20,seconds 10; sid:1000001; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"LAB TCP SYN rate exceeded"; flags:S; flow:stateless; detection_filter:track by_src,count 20,seconds 10; sid:1000002; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB HTTP SQLi pattern"; flow:to_server,established; http_uri; content:"union",nocase; pcre:"/union\s+select/i"; sid:1000003; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB HTTP XSS pattern"; flow:to_server,established; http_uri; content:"<script",nocase; sid:1000004; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB benign marker"; flow:to_server,established; http_uri; content:"/lab-marker"; sid:1000005; rev:1;)

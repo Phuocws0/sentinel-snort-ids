@@ -1,0 +1,63 @@
+{
+  "report": "Sentinel_Information_System_Security_Report_EN.pdf",
+  "report_sha256": "9eec5c1ab8b3d98b69de063c3dda970f2ec708160447c06c49dffcb7e35eb7ca",
+  "pages": 47,
+  "source_template": "/home/tvphuoc/Downloads/Báo cáo đồ án chuyên ngành 1.pdf",
+  "source_template_sha256": "86a416a7ff4ff6404218fee5a6b47b04d849cce651c9478e7aa3e2be4393e1cc",
+  "evidence_date": "2026-11-30 UTC",
+  "report_prepared": "2026-12-01 Asia/Ho_Chi_Minh",
+  "screenshots": [
+    {
+      "file": "alerts.png",
+      "sha256": "d74a626e0b082e85dcd7eb1a8891468ed0c1395401e98850bb6c11d7ae81561a"
+    },
+    {
+      "file": "cases.png",
+      "sha256": "a62b4958210626884e0ce23f8c4d7675b45444e6c4a968f65cac5489012a4f6b"
+    },
+    {
+      "file": "crop-desktop-live-overview.png",
+      "sha256": "d4fec83bfcd010da2521f0b546923c4b2cb5bdd6add5ee8b795cf9c1bfef4701"
+    },
+    {
+      "file": "crop-desktop-measured-evaluation.png",
+      "sha256": "f2489a3f98e62d67cf234c967100cc445de61a5e54b5eca080967d96da6eb2ef"
+    },
+    {
+      "file": "crop-mobile-live-overview.png",
+      "sha256": "e15033235116fb825cc5ac14b15ad9410f1a72dca40c5be0aec4c07323cacbf4"
+    },
+    {
+      "file": "desktop-live-overview.png",
+      "sha256": "ed114c88f385b9ad2a41fb4ddc103a5bb1a4815aa983c9829eb227e9b82ff4c9"
+    },
+    {
+      "file": "desktop-measured-evaluation.png",
+      "sha256": "4703eec7d17f409fbbf6a94ba48c185c450d9ed472be01e9f32eb6e156dda4ba"
+    },
+    {
+      "file": "import-history.png",
+      "sha256": "688e521ff0e8e76550db386cb830d66d6656285e8619406d9910f62a033c0d85"
+    },
+    {
+      "file": "mobile-live-overview.png",
+      "sha256": "83ea786f15c404eefc0af363637fb6f42088f232e3e8ca2b9e0b270cc340fb7b"
+    },
+    {
+      "file": "raw-event.png",
+      "sha256": "9b430a50131508683916d734150b64133805b13adba3c1fddb1a3336c5f02349"
+    },
+    {
+      "file": "raw-json-detail.png",
+      "sha256": "e32b262ccc9d7a3568242350d06e2d7824671e2b1aad36417cce60810e2c384a"
+    },
+    {
+      "file": "review.png",
+      "sha256": "26ebd61e6ba70213e6c623091d9ab4de9b466b3ed8b16c1e13a4d3ae884387ce"
+    },
+    {
+      "file": "rules.png",
+      "sha256": "e1f89b1505b2540c79aa2016dce9c6c2209dcf933aaeee897fece476ebdb51e1"
+    }
+  ]
+}

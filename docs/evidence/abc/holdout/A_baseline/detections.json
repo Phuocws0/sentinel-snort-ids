@@ -1,0 +1,246 @@
+[
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-000",
+    "first_alert_utc": "2026-12-23T00:00:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-001",
+    "first_alert_utc": "2026-12-23T00:02:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-002",
+    "first_alert_utc": "2026-12-23T00:04:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 2,
+    "rules": [
+      "1:1000002:1",
+      "1:1000003:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-003",
+    "first_alert_utc": "2026-12-23T00:06:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-004",
+    "first_alert_utc": "2026-12-23T00:08:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-005",
+    "first_alert_utc": "2026-12-23T00:10:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-006",
+    "first_alert_utc": "2026-12-23T00:12:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 25,
+    "rules": [
+      "1:1000001:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-007",
+    "first_alert_utc": "2026-12-23T00:14:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 14,
+    "rules": [
+      "1:1000001:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-008",
+    "first_alert_utc": "2026-12-23T00:16:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 26,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-009",
+    "first_alert_utc": "2026-12-23T00:18:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 32,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-010",
+    "first_alert_utc": "2026-12-23T00:20:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 11,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-011",
+    "first_alert_utc": "2026-12-23T00:22:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 2,
+    "rules": [
+      "1:1000002:1",
+      "1:1000004:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-012",
+    "first_alert_utc": "2026-12-23T00:24:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 37,
+    "rules": [
+      "1:1000001:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-013",
+    "first_alert_utc": "2026-12-23T00:26:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 57,
+    "rules": [
+      "1:1000001:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-014",
+    "first_alert_utc": "2026-12-23T00:28:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 47,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-015",
+    "first_alert_utc": "2026-12-23T00:30:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 64,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-016",
+    "first_alert_utc": "2026-12-23T00:32:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 16,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-017",
+    "first_alert_utc": "2026-12-23T00:34:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 13,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-018",
+    "first_alert_utc": "2026-12-23T00:36:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 2,
+    "rules": [
+      "1:1000002:1",
+      "1:1000003:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-019",
+    "first_alert_utc": "2026-12-23T00:38:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-020",
+    "first_alert_utc": "2026-12-23T00:40:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 2,
+    "rules": [
+      "1:1000002:1",
+      "1:1000004:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-021",
+    "first_alert_utc": "2026-12-23T00:42:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-022",
+    "first_alert_utc": "2026-12-23T00:44:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000002:1"
+    ]
+  },
+  {
+    "config": "A_baseline",
+    "run_id": "holdout-023",
+    "first_alert_utc": "2026-12-23T00:46:00.000000+00:00",
+    "seconds_from_first_packet": 0.0,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000002:1"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "packets": 990,
+  "ignored_frames": 187,
+  "kernel_timestamp_frames": 990,
+  "socket_drops": 0,
+  "snort_exit": 0
+}

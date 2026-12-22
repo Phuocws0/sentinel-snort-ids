@@ -1,0 +1,3 @@
+{"timestamp":"11/30-10:00:01.000001","proto":"TCP","src_addr":"192.168.56.21","src_port":42100,"dst_addr":"192.168.56.20","dst_port":8080,"rule":"1:1000005:1","msg":"LAB benign marker","action":"alert","pkt_num":4}
+{"timestamp":"11/30-10:01:02.000002","proto":"TCP","src_addr":"192.168.56.22","src_port":42101,"dst_addr":"192.168.56.20","dst_port":8080,"rule":"1:1000003:1","msg":"LAB HTTP SQLi pattern","action":"alert","pkt_num":12}
+{"timestamp":"11/30-10:02:03.000003","proto":"TCP","src_addr":"192.168.56.23","src_port":42102,"dst_addr":"192.168.56.20","dst_port":8080,"rule":"1:1000004:1","msg":"LAB HTTP XSS pattern","action":"alert","pkt_num":20}

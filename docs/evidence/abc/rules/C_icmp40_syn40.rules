@@ -1,0 +1,12 @@
+# Configuration C template. Sweep the two rate thresholds on calibration only.
+alert icmp any any -> $HOME_NET any (msg:"LAB ICMP echo rate C"; itype:8; detection_filter:track by_src,count 40,seconds 10; sid:1000001; rev:2;)
+alert tcp any any -> $HOME_NET any (msg:"LAB TCP SYN rate C"; flags:S; flow:stateless; detection_filter:track by_src,count 40,seconds 10; sid:1000002; rev:2;)
+alert http any any -> $HOME_NET any (msg:"LAB HTTP SQLi UNION pattern C"; flow:to_server,established; http_uri:query; content:"union",nocase; pcre:"/\bunion\s+(?:all\s+)?select\b/i"; sid:1000003; rev:2;)
+alert http any any -> $HOME_NET any (msg:"LAB HTTP XSS script pattern C"; flow:to_server,established; http_uri:query; content:"<script",nocase; sid:1000004; rev:2;)
+alert http any any -> $HOME_NET any (msg:"LAB benign marker"; flow:to_server,established; http_uri; content:"/lab-marker"; sid:1000005; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB HTTP SQL comparison pattern C"; flow:to_server,established; http_uri:query; content:" or ",nocase; pcre:"/\bor\s+['\x22]?(\d+)['\x22]?\s*=\s*['\x22]?\1\b/i"; sid:1000010; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB HTTP XSS event attribute C"; flow:to_server,established; http_uri:query; content:"<",fast_pattern; pcre:"/<[a-z][^>]{0,200}\bon(?:error|load)\s*=/i"; sid:1000011; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB HTTP body SQLi UNION pattern C"; flow:to_server,established; http_client_body; content:"union",nocase; pcre:"/\bunion\s+(?:all\s+)?select\b/i"; sid:1000012; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB HTTP body SQL comparison pattern C"; flow:to_server,established; http_client_body; content:" or ",nocase; pcre:"/\bor\s+['\x22]?(\d+)['\x22]?\s*=\s*['\x22]?\1\b/i"; sid:1000013; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB HTTP body XSS script pattern C"; flow:to_server,established; http_client_body; content:"<script",nocase; sid:1000014; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB HTTP body XSS event attribute C"; flow:to_server,established; http_client_body; content:"<",fast_pattern; pcre:"/<[a-z][^>]{0,200}\bon(?:error|load)\s*=/i"; sid:1000015; rev:1;)

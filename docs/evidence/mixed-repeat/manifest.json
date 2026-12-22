@@ -1,0 +1,139 @@
+{
+  "origin": "controlled-live-mixed-lab",
+  "network": "172.30.87.0/24",
+  "target": "172.30.87.20",
+  "declared_utc": "2026-12-22T05:39:31.332467+00:00",
+  "labels_fixed_before_execution": true,
+  "cases": [
+    {
+      "run_id": "mixed-00",
+      "scenario": "normal-http",
+      "label": 0,
+      "kind": "http",
+      "count": 12,
+      "spacing_seconds": 0.22,
+      "source_ip": "172.30.87.31",
+      "target": "172.30.87.20"
+    },
+    {
+      "run_id": "mixed-01",
+      "scenario": "legitimate-http-burst",
+      "label": 0,
+      "kind": "http",
+      "count": 32,
+      "spacing_seconds": 0.12,
+      "source_ip": "172.30.87.32",
+      "target": "172.30.87.20"
+    },
+    {
+      "run_id": "mixed-02",
+      "scenario": "benign-ping",
+      "label": 0,
+      "kind": "icmp",
+      "count": 8,
+      "spacing_seconds": 0.4,
+      "source_ip": "172.30.87.33",
+      "target": "172.30.87.20"
+    },
+    {
+      "run_id": "mixed-03",
+      "scenario": "authorized-scan",
+      "label": 0,
+      "kind": "scan",
+      "count": 9,
+      "spacing_seconds": 0.65,
+      "source_ip": "172.30.87.34",
+      "target": "172.30.87.20"
+    },
+    {
+      "run_id": "mixed-04",
+      "scenario": "benign-code-search",
+      "label": 0,
+      "kind": "code",
+      "count": 3,
+      "spacing_seconds": 0.45,
+      "source_ip": "172.30.87.35",
+      "target": "172.30.87.20"
+    },
+    {
+      "run_id": "mixed-05",
+      "scenario": "benign-marker",
+      "label": 0,
+      "kind": "marker",
+      "count": 3,
+      "spacing_seconds": 0.45,
+      "source_ip": "172.30.87.36",
+      "target": "172.30.87.20"
+    },
+    {
+      "run_id": "mixed-06",
+      "scenario": "icmp-rate",
+      "label": 1,
+      "kind": "icmp",
+      "count": 40,
+      "spacing_seconds": 0.07,
+      "source_ip": "172.30.87.37",
+      "target": "172.30.87.20"
+    },
+    {
+      "run_id": "mixed-07",
+      "scenario": "syn-rate",
+      "label": 1,
+      "kind": "syn",
+      "count": 48,
+      "spacing_seconds": 0.07,
+      "source_ip": "172.30.87.38",
+      "target": "172.30.87.20"
+    },
+    {
+      "run_id": "mixed-08",
+      "scenario": "slow-port-scan",
+      "label": 1,
+      "kind": "scan",
+      "count": 11,
+      "spacing_seconds": 1.1,
+      "source_ip": "172.30.87.39",
+      "target": "172.30.87.20"
+    },
+    {
+      "run_id": "mixed-09",
+      "scenario": "sql-query",
+      "label": 1,
+      "kind": "sqli",
+      "count": 3,
+      "spacing_seconds": 0.55,
+      "source_ip": "172.30.87.40",
+      "target": "172.30.87.20"
+    },
+    {
+      "run_id": "mixed-10",
+      "scenario": "sql-body",
+      "label": 1,
+      "kind": "sql-body",
+      "count": 3,
+      "spacing_seconds": 0.55,
+      "source_ip": "172.30.87.41",
+      "target": "172.30.87.20"
+    },
+    {
+      "run_id": "mixed-11",
+      "scenario": "xss-query",
+      "label": 1,
+      "kind": "xss",
+      "count": 3,
+      "spacing_seconds": 0.55,
+      "source_ip": "172.30.87.42",
+      "target": "172.30.87.20"
+    },
+    {
+      "run_id": "mixed-12",
+      "scenario": "xss-body",
+      "label": 1,
+      "kind": "xss-body",
+      "count": 3,
+      "spacing_seconds": 0.55,
+      "source_ip": "172.30.87.43",
+      "target": "172.30.87.20"
+    }
+  ]
+}

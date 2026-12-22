@@ -1,0 +1,17 @@
+config,run_id,scenario,label,predicted
+Snort_C,session-11-00,http-browse,0,0
+Snort_C,session-11-01,code-search,0,0
+Snort_C,session-11-02,sql-body,1,1
+Snort_C,session-11-03,xss-query,1,1
+Snort_C,session-11-04,syn-rate,1,1
+Snort_C,session-11-05,authorized-scan,0,0
+Snort_C,session-11-06,http-burst,0,1
+Snort_C,session-11-07,benign-ping,0,0
+Snort_C,session-11-08,port-scan,1,0
+Snort_C,session-11-09,xss-body,1,1
+Snort_C,session-11-10,authorized-probe,0,0
+Snort_C,session-11-11,icmp-rate,1,1
+Snort_C,session-11-12,slow-scan,1,0
+Snort_C,session-11-13,normal-get,0,0
+Snort_C,session-11-14,sql-query,1,1
+Snort_C,session-11-15,normal-post,0,0

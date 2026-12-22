@@ -1,0 +1,8 @@
+---
+description: Sentinel repository scope, task state and AI skills
+alwaysApply: true
+---
+
+Read and follow `AGENTS.md` at the repo root. Resume through `docs/HANDOFF.md`.
+Task state authority: `docs/project-state.json`; task definitions: `IMPLEMENTATION_PLAN.md`.
+Skills: `docs/AI_SKILLS.md` and `.agents/skills/`. Do not duplicate these contracts.

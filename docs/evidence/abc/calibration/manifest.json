@@ -1,0 +1,167 @@
+{
+  "split": "calibration",
+  "origin": "constructed-labelled-pcaps",
+  "labels_fixed_before_detection": true,
+  "cases": [
+    {
+      "run_id": "calibration-000",
+      "scenario": "normal-home",
+      "label": 0,
+      "source_ip": "192.168.56.30",
+      "packets": 8,
+      "pcap_file": "calibration-000.pcap",
+      "first_packet_utc": "2026-12-22T00:00:00+00:00",
+      "pcap_sha256": "03aa6b76ea64fd8a6a1890227d9601ab02c58e78109b05887952dd8e5784d343"
+    },
+    {
+      "run_id": "calibration-001",
+      "scenario": "normal-query",
+      "label": 0,
+      "source_ip": "192.168.56.31",
+      "packets": 8,
+      "pcap_file": "calibration-001.pcap",
+      "first_packet_utc": "2026-12-22T00:02:00+00:00",
+      "pcap_sha256": "f707206f9a0dd456fcc9975749315af0be50fcf4eb1920b73938011ab9d74b0b"
+    },
+    {
+      "run_id": "calibration-002",
+      "scenario": "normal-form",
+      "label": 0,
+      "source_ip": "192.168.56.32",
+      "packets": 8,
+      "pcap_file": "calibration-002.pcap",
+      "first_packet_utc": "2026-12-22T00:04:00+00:00",
+      "pcap_sha256": "e8d1a7b9adc3d9e6fcad1efc70d88f76fc5895a767ef1c43905335ff5789dc8b"
+    },
+    {
+      "run_id": "calibration-003",
+      "scenario": "benign-ping",
+      "label": 0,
+      "source_ip": "192.168.56.33",
+      "packets": 24,
+      "pcap_file": "calibration-003.pcap",
+      "first_packet_utc": "2026-12-22T00:06:00+00:00",
+      "pcap_sha256": "c1386cc21f036638248fe8b9779a0f898c43110112c7b64488a3715efe93d9a5"
+    },
+    {
+      "run_id": "calibration-004",
+      "scenario": "benign-http-burst",
+      "label": 0,
+      "source_ip": "192.168.56.34",
+      "packets": 224,
+      "pcap_file": "calibration-004.pcap",
+      "first_packet_utc": "2026-12-22T00:08:00+00:00",
+      "pcap_sha256": "d94b7edb997138bc2fbe52141f23f8ac03792a9bc375fcee57a62c9155e9a59b"
+    },
+    {
+      "run_id": "calibration-005",
+      "scenario": "icmp-rate",
+      "label": 1,
+      "source_ip": "192.168.56.35",
+      "packets": 38,
+      "pcap_file": "calibration-005.pcap",
+      "first_packet_utc": "2026-12-22T00:10:00+00:00",
+      "pcap_sha256": "39dfa4c9b9d1da06d250a290bad26e3f1f72313bff1220c3554d1a44ff321173"
+    },
+    {
+      "run_id": "calibration-006",
+      "scenario": "icmp-rate",
+      "label": 1,
+      "source_ip": "192.168.56.36",
+      "packets": 52,
+      "pcap_file": "calibration-006.pcap",
+      "first_packet_utc": "2026-12-22T00:12:00+00:00",
+      "pcap_sha256": "2b39372af9346032cbb3eca5270e2669c0a9c7c4b62ab8c4556373ec74e4dc2f"
+    },
+    {
+      "run_id": "calibration-007",
+      "scenario": "syn-rate",
+      "label": 1,
+      "source_ip": "192.168.56.37",
+      "packets": 50,
+      "pcap_file": "calibration-007.pcap",
+      "first_packet_utc": "2026-12-22T00:14:00+00:00",
+      "pcap_sha256": "8c83084e7d8434f78c4ea8949230e3579072bb24a59af4d24ffdebe051a9b0b5"
+    },
+    {
+      "run_id": "calibration-008",
+      "scenario": "port-scan",
+      "label": 1,
+      "source_ip": "192.168.56.38",
+      "packets": 36,
+      "pcap_file": "calibration-008.pcap",
+      "first_packet_utc": "2026-12-22T00:16:00+00:00",
+      "pcap_sha256": "1ca54af27204a0812c630f5b516e5162f66969f0f7220cf614f288e9efd1402a"
+    },
+    {
+      "run_id": "calibration-009",
+      "scenario": "slow-scan",
+      "label": 1,
+      "source_ip": "192.168.56.39",
+      "packets": 20,
+      "pcap_file": "calibration-009.pcap",
+      "first_packet_utc": "2026-12-22T00:18:00+00:00",
+      "pcap_sha256": "f76f1977943ee92c579da2c384a63d29165ba85e3ef64ff4e5ddd5979aec4387"
+    },
+    {
+      "run_id": "calibration-010",
+      "scenario": "sql-union",
+      "label": 1,
+      "source_ip": "192.168.56.40",
+      "packets": 8,
+      "pcap_file": "calibration-010.pcap",
+      "first_packet_utc": "2026-12-22T00:20:00+00:00",
+      "pcap_sha256": "54d3628340d55451cf3f600762f565157eb8817addda62c49622822cfe513898"
+    },
+    {
+      "run_id": "calibration-011",
+      "scenario": "sql-comparison",
+      "label": 1,
+      "source_ip": "192.168.56.41",
+      "packets": 8,
+      "pcap_file": "calibration-011.pcap",
+      "first_packet_utc": "2026-12-22T00:22:00+00:00",
+      "pcap_sha256": "933f10009024114e617f037f2020536620bad35bb0b470d9723c6588438eece5"
+    },
+    {
+      "run_id": "calibration-012",
+      "scenario": "xss-tag",
+      "label": 1,
+      "source_ip": "192.168.56.42",
+      "packets": 8,
+      "pcap_file": "calibration-012.pcap",
+      "first_packet_utc": "2026-12-22T00:24:00+00:00",
+      "pcap_sha256": "a6ead8e9985e2dfa733a84701b894a68fb21362fa3f237f00a545e7051f03ed5"
+    },
+    {
+      "run_id": "calibration-013",
+      "scenario": "xss-attribute",
+      "label": 1,
+      "source_ip": "192.168.56.43",
+      "packets": 8,
+      "pcap_file": "calibration-013.pcap",
+      "first_packet_utc": "2026-12-22T00:26:00+00:00",
+      "pcap_sha256": "de918920bb8472ae306b58f57d3073072ea76651de0cd5bc32792c8eed972d3b"
+    },
+    {
+      "run_id": "calibration-014",
+      "scenario": "sql-body",
+      "label": 1,
+      "source_ip": "192.168.56.44",
+      "packets": 8,
+      "pcap_file": "calibration-014.pcap",
+      "first_packet_utc": "2026-12-22T00:28:00+00:00",
+      "pcap_sha256": "2b8ca0e7cdfed90cf2d36c5d619473f412a922042cb6eb0686a026dd707e848a"
+    },
+    {
+      "run_id": "calibration-015",
+      "scenario": "xss-body",
+      "label": 1,
+      "source_ip": "192.168.56.45",
+      "packets": 8,
+      "pcap_file": "calibration-015.pcap",
+      "first_packet_utc": "2026-12-22T00:30:00+00:00",
+      "pcap_sha256": "d593abc0a8d7048e66933e0f29e2d4befc629fb748cbfbe0ee695544deaf8b47"
+    }
+  ]
+}

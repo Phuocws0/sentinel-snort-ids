@@ -1,0 +1,235 @@
+--------------------------------------------------
+o")~   Snort++ 3.10.0.0
+--------------------------------------------------
+Loading /work/sensor/snort-c.lua:
+Loading sensor/snort.lua:
+Loading /home/snorty/snort3/etc/snort/snort_defaults.lua:
+Finished /home/snorty/snort3/etc/snort/snort_defaults.lua:
+Finished sensor/snort.lua:
+	trace
+	active
+	alerts
+	daq
+	decode
+	host_cache
+	host_tracker
+	hosts
+	network
+	process
+	search_engine
+	so_proxy
+	ips
+	packets
+	port_scan
+	alert_json
+	binder
+	http_inspect
+	stream_udp
+	stream_tcp
+	stream_icmp
+	stream_ip
+	stream
+	output
+Finished /work/sensor/snort-c.lua:
+Loading rule args:
+Loading /experiment.rules:
+Finished /experiment.rules:
+Finished rule args:
+--------------------------------------------------
+pcre counts
+               pcre_rules: 6
+              pcre_native: 6
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               0     651       0     651    /work/sensor/snort-c.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 651
+               text rules: 11
+            builtin rules: 640
+            option chains: 651
+            chain headers: 4
+--------------------------------------------------
+port rule counts
+             tcp     udp    icmp      ip
+     any     641       0       1       0
+   total     641       0       1       0
+--------------------------------------------------
+service rule counts          to-srv  to-cli
+                     http:        9       0
+                    http2:        9       0
+                    http3:        9       0
+                    total:       27       0
+--------------------------------------------------
+fast pattern groups
+                to_server: 6
+--------------------------------------------------
+search engine (ac_bnfa)
+                instances: 6
+                 patterns: 27
+            pattern chars: 141
+               num states: 135
+         num match states: 27
+             memory scale: KB
+             total memory: 11.3115
+           pattern memory: 1.18652
+        match list memory: 1.89844
+        transition memory: 7.47656
+        fast pattern only: 1
+--------------------------------------------------
+pcap DAQ configured to read-file.
+Commencing packet processing
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-000.pcap
+-- [0] /results/calibration/cases/calibration-000.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-001.pcap
+-- [0] /results/calibration/cases/calibration-001.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-002.pcap
+-- [0] /results/calibration/cases/calibration-002.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-003.pcap
+-- [0] /results/calibration/cases/calibration-003.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-004.pcap
+-- [0] /results/calibration/cases/calibration-004.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-005.pcap
+-- [0] /results/calibration/cases/calibration-005.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-006.pcap
+-- [0] /results/calibration/cases/calibration-006.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-007.pcap
+-- [0] /results/calibration/cases/calibration-007.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-008.pcap
+-- [0] /results/calibration/cases/calibration-008.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-009.pcap
+-- [0] /results/calibration/cases/calibration-009.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-010.pcap
+-- [0] /results/calibration/cases/calibration-010.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-011.pcap
+-- [0] /results/calibration/cases/calibration-011.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-012.pcap
+-- [0] /results/calibration/cases/calibration-012.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-013.pcap
+-- [0] /results/calibration/cases/calibration-013.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-014.pcap
+-- [0] /results/calibration/cases/calibration-014.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/calibration/cases/calibration-015.pcap
+-- [0] /results/calibration/cases/calibration-015.pcap
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                    pcaps: 16
+                 received: 516
+                 analyzed: 516
+                    allow: 516
+                 rx_bytes: 32138
+--------------------------------------------------
+codec
+                    total: 516         	(100.000%)
+                      eth: 516         	(100.000%)
+                    icmp4: 114         	( 22.093%)
+                     ipv4: 516         	(100.000%)
+                      tcp: 402         	( 77.907%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+ac_bnfa
+                 searches: 40
+                  matches: 9
+                    bytes: 344
+--------------------------------------------------
+binder
+              raw_packets: 143
+                new_flows: 40
+                 no_match: 109
+                 inspects: 183
+--------------------------------------------------
+detection
+                 analyzed: 516
+               hard_evals: 556
+             pdu_searches: 40
+                   alerts: 100
+             total_alerts: 100
+                   logged: 100
+                buf_dumps: 6
+--------------------------------------------------
+http_inspect
+                    flows: 37
+                    scans: 188
+              reassembles: 188
+              inspections: 188
+                 requests: 37
+                responses: 37
+             get_requests: 34
+            post_requests: 3
+           request_bodies: 3
+       uri_normalizations: 5
+  max_concurrent_sessions: 1
+              total_bytes: 3602
+--------------------------------------------------
+ips_actions
+                    alert: 100
+--------------------------------------------------
+port_scan
+                  packets: 516
+                 trackers: 30
+--------------------------------------------------
+search_engine
+               max_queued: 3
+            total_flushed: 8
+            total_inserts: 9
+             total_unique: 8
+     non_qualified_events: 466
+         qualified_events: 98
+--------------------------------------------------
+stream
+                    flows: 40
+             total_prunes: 37
+            closed_prunes: 37
+--------------------------------------------------
+stream_icmp
+                 sessions: 3
+                      max: 1
+                  created: 3
+                 released: 3
+--------------------------------------------------
+stream_tcp
+                 sessions: 37
+                      max: 28
+                  created: 37
+                 released: 37
+             instantiated: 37
+                   setups: 37
+         syn_ack_trackers: 37
+              segs_queued: 74
+            segs_released: 74
+                segs_used: 74
+          rebuilt_packets: 188
+            rebuilt_bytes: 4046
+                 syn_acks: 37
+                     fins: 74
+                 max_segs: 1
+                max_bytes: 156
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+timing
+                  runtime: 00:00:00
+                  seconds: 0.420651
+                 pkts/sec: 1227
+                Mbits/sec: 1
+o")~   Snort exiting

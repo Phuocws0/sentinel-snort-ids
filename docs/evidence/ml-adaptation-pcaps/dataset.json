@@ -1,0 +1,78 @@
+{
+  "origin": "constructed-session-separated-pcaps",
+  "seed": 20261222,
+  "sessions": [
+    {
+      "session": "session-00",
+      "split": "train",
+      "workloads": 16,
+      "manifest_sha256": "2c5109b696f07fac453019e5edb2dd72d85728ed4704f512fd0d2c68ec0ec90b"
+    },
+    {
+      "session": "session-01",
+      "split": "train",
+      "workloads": 16,
+      "manifest_sha256": "442e006f6f900aed2d06a44e1caa425dd6238ffbbb1375a29df7d50105d1189f"
+    },
+    {
+      "session": "session-02",
+      "split": "train",
+      "workloads": 16,
+      "manifest_sha256": "79abf1c261e34a5c65424120342ab29a98f43fdb65fa2eb5039494ad4daed63a"
+    },
+    {
+      "session": "session-03",
+      "split": "train",
+      "workloads": 16,
+      "manifest_sha256": "e864a4b5e82be89d7c8f337ac1ae00a60a7c501a45034d573e2316a568e622f2"
+    },
+    {
+      "session": "session-04",
+      "split": "train",
+      "workloads": 16,
+      "manifest_sha256": "af79792a587d1f9505a4fb3ea0a850b2a497f3e64f5c06c12c894d4d0f539b6d"
+    },
+    {
+      "session": "session-05",
+      "split": "train",
+      "workloads": 16,
+      "manifest_sha256": "28ec0872018972f2d343b43cb4b6f64a4f31de6dea7a424cff50f0159bd59d41"
+    },
+    {
+      "session": "session-06",
+      "split": "validation",
+      "workloads": 16,
+      "manifest_sha256": "9f4f30be87fc33ae37641f748a3df5fe8f810aba4f7c0c293e374268a6442a71"
+    },
+    {
+      "session": "session-07",
+      "split": "validation",
+      "workloads": 16,
+      "manifest_sha256": "b7225aabf2d7f05bec92da13c3798a87fa195023633bcedd31307599e7d60cec"
+    },
+    {
+      "session": "session-08",
+      "split": "validation",
+      "workloads": 16,
+      "manifest_sha256": "747ab5dbd8aecaa6baf3476a002dd083df464fedb3e9df4b350a0c51eb96b32d"
+    },
+    {
+      "session": "session-09",
+      "split": "holdout",
+      "workloads": 16,
+      "manifest_sha256": "533b89b007b86837c8a3fe58764eadd94314ab96c8318d244bfb45deb426a4da"
+    },
+    {
+      "session": "session-10",
+      "split": "holdout",
+      "workloads": 16,
+      "manifest_sha256": "e369bac702037e9a591c26c75ef34975641db8e8619a76c60afd363872fddcab"
+    },
+    {
+      "session": "session-11",
+      "split": "holdout",
+      "workloads": 16,
+      "manifest_sha256": "692e72fd7cb9d03ed2278b3a8b18f98e712db44de6876293bde0894b966e50de"
+    }
+  ]
+}

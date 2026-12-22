@@ -1,0 +1,190 @@
+{
+  "origin": "constructed-concurrent-pcap",
+  "split": "fusion-holdout",
+  "labels_fixed_before_detection": true,
+  "pcap_file": "cases/mixed.pcap",
+  "pcap_sha256": "b90658a1ba641d6b140e29eb8a0a9f30d29b8e7634a76416f28000d579823826",
+  "packets": 1034,
+  "cases": [
+    {
+      "run_id": "fusion-holdout-00",
+      "scenario": "normal-http",
+      "label": 0,
+      "source_ip": "192.168.56.100",
+      "target": "192.168.56.20",
+      "packets": 80,
+      "first_packet_utc": "2026-12-21T02:00:00+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-01",
+      "scenario": "normal-http",
+      "label": 0,
+      "source_ip": "192.168.56.101",
+      "target": "192.168.56.20",
+      "packets": 40,
+      "first_packet_utc": "2026-12-21T02:00:00.050000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-02",
+      "scenario": "http-burst",
+      "label": 0,
+      "source_ip": "192.168.56.102",
+      "target": "192.168.56.20",
+      "packets": 288,
+      "first_packet_utc": "2026-12-21T02:00:00.100000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-03",
+      "scenario": "http-burst",
+      "label": 0,
+      "source_ip": "192.168.56.103",
+      "target": "192.168.56.20",
+      "packets": 248,
+      "first_packet_utc": "2026-12-21T02:00:00.150000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-04",
+      "scenario": "benign-ping",
+      "label": 0,
+      "source_ip": "192.168.56.104",
+      "target": "192.168.56.20",
+      "packets": 19,
+      "first_packet_utc": "2026-12-21T02:00:00.200000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-05",
+      "scenario": "authorized-scan",
+      "label": 0,
+      "source_ip": "192.168.56.105",
+      "target": "192.168.56.20",
+      "packets": 24,
+      "first_packet_utc": "2026-12-21T02:00:00.250000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-06",
+      "scenario": "authorized-scan",
+      "label": 0,
+      "source_ip": "192.168.56.106",
+      "target": "192.168.56.20",
+      "packets": 12,
+      "first_packet_utc": "2026-12-21T02:00:00.300000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-07",
+      "scenario": "code-search",
+      "label": 0,
+      "source_ip": "192.168.56.107",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T02:00:00.350000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-08",
+      "scenario": "benign-form",
+      "label": 0,
+      "source_ip": "192.168.56.108",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T02:00:00.400000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-09",
+      "scenario": "normal-marker",
+      "label": 0,
+      "source_ip": "192.168.56.109",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T02:00:00.450000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-10",
+      "scenario": "icmp-rate",
+      "label": 1,
+      "source_ip": "192.168.56.110",
+      "target": "192.168.56.20",
+      "packets": 46,
+      "first_packet_utc": "2026-12-21T02:00:00.500000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-11",
+      "scenario": "icmp-rate",
+      "label": 1,
+      "source_ip": "192.168.56.111",
+      "target": "192.168.56.20",
+      "packets": 61,
+      "first_packet_utc": "2026-12-21T02:00:00.550000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-12",
+      "scenario": "syn-rate",
+      "label": 1,
+      "source_ip": "192.168.56.112",
+      "target": "192.168.56.20",
+      "packets": 55,
+      "first_packet_utc": "2026-12-21T02:00:00.600000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-13",
+      "scenario": "syn-rate",
+      "label": 1,
+      "source_ip": "192.168.56.113",
+      "target": "192.168.56.20",
+      "packets": 39,
+      "first_packet_utc": "2026-12-21T02:00:00.650000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-14",
+      "scenario": "slow-scan",
+      "label": 1,
+      "source_ip": "192.168.56.114",
+      "target": "192.168.56.20",
+      "packets": 26,
+      "first_packet_utc": "2026-12-21T02:00:00.700000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-15",
+      "scenario": "port-scan",
+      "label": 1,
+      "source_ip": "192.168.56.115",
+      "target": "192.168.56.20",
+      "packets": 40,
+      "first_packet_utc": "2026-12-21T02:00:00.750000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-16",
+      "scenario": "sql-query",
+      "label": 1,
+      "source_ip": "192.168.56.116",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T02:00:00.800000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-17",
+      "scenario": "sql-body",
+      "label": 1,
+      "source_ip": "192.168.56.117",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T02:00:00.850000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-18",
+      "scenario": "xss-query",
+      "label": 1,
+      "source_ip": "192.168.56.118",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T02:00:00.900000+00:00"
+    },
+    {
+      "run_id": "fusion-holdout-19",
+      "scenario": "xss-body",
+      "label": 1,
+      "source_ip": "192.168.56.119",
+      "target": "192.168.56.20",
+      "packets": 8,
+      "first_packet_utc": "2026-12-21T02:00:00.950000+00:00"
+    }
+  ]
+}

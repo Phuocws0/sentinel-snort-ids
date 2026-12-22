@@ -1,0 +1,15 @@
+config,run_id,scenario,label,predicted
+Snort_C,fusion-calibration-00,normal-http,0,0
+Snort_C,fusion-calibration-01,http-burst,0,1
+Snort_C,fusion-calibration-02,benign-ping,0,0
+Snort_C,fusion-calibration-03,authorized-scan,0,0
+Snort_C,fusion-calibration-04,code-search,0,1
+Snort_C,fusion-calibration-05,benign-form,0,0
+Snort_C,fusion-calibration-06,icmp-rate,1,1
+Snort_C,fusion-calibration-07,syn-rate,1,1
+Snort_C,fusion-calibration-08,slow-scan,1,0
+Snort_C,fusion-calibration-09,port-scan,1,0
+Snort_C,fusion-calibration-10,sql-query,1,1
+Snort_C,fusion-calibration-11,sql-body,1,1
+Snort_C,fusion-calibration-12,xss-query,1,1
+Snort_C,fusion-calibration-13,xss-body,1,1

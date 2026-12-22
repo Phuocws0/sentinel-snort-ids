@@ -1,0 +1,258 @@
+--------------------------------------------------
+o")~   Snort++ 3.10.0.0
+--------------------------------------------------
+Loading /work/sensor/snort-c.lua:
+Loading sensor/snort.lua:
+Loading /home/snorty/snort3/etc/snort/snort_defaults.lua:
+Finished /home/snorty/snort3/etc/snort/snort_defaults.lua:
+Finished sensor/snort.lua:
+	trace
+	stream_udp
+	binder
+	http_inspect
+	stream_icmp
+	stream_ip
+	alerts
+	daq
+	decode
+	host_cache
+	host_tracker
+	hosts
+	network
+	packets
+	process
+	search_engine
+	so_proxy
+	port_scan
+	output
+	alert_json
+	ips
+	stream
+	stream_tcp
+	active
+Finished /work/sensor/snort-c.lua:
+Loading rule args:
+Loading /experiment.rules:
+Finished /experiment.rules:
+Finished rule args:
+--------------------------------------------------
+pcre counts
+               pcre_rules: 6
+              pcre_native: 6
+--------------------------------------------------
+ips policies rule stats
+              id  loaded  shared enabled    file
+               0     651       0     651    /work/sensor/snort-c.lua
+--------------------------------------------------
+rule counts
+       total rules loaded: 651
+               text rules: 11
+            builtin rules: 640
+            option chains: 651
+            chain headers: 4
+--------------------------------------------------
+port rule counts
+             tcp     udp    icmp      ip
+     any     641       0       1       0
+   total     641       0       1       0
+--------------------------------------------------
+service rule counts          to-srv  to-cli
+                     http:        9       0
+                    http2:        9       0
+                    http3:        9       0
+                    total:       27       0
+--------------------------------------------------
+fast pattern groups
+                to_server: 6
+--------------------------------------------------
+search engine (ac_bnfa)
+                instances: 6
+                 patterns: 27
+            pattern chars: 141
+               num states: 135
+         num match states: 27
+             memory scale: KB
+             total memory: 11.3115
+           pattern memory: 1.18652
+        match list memory: 1.89844
+        transition memory: 7.47656
+--------------------------------------------------
+pcap DAQ configured to read-file.
+Commencing packet processing
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-000.pcap
+-- [0] /results/holdout/cases/holdout-000.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-001.pcap
+-- [0] /results/holdout/cases/holdout-001.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-002.pcap
+-- [0] /results/holdout/cases/holdout-002.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-003.pcap
+-- [0] /results/holdout/cases/holdout-003.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-004.pcap
+-- [0] /results/holdout/cases/holdout-004.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-005.pcap
+-- [0] /results/holdout/cases/holdout-005.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-006.pcap
+-- [0] /results/holdout/cases/holdout-006.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-007.pcap
+-- [0] /results/holdout/cases/holdout-007.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-008.pcap
+-- [0] /results/holdout/cases/holdout-008.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-009.pcap
+-- [0] /results/holdout/cases/holdout-009.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-010.pcap
+-- [0] /results/holdout/cases/holdout-010.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-011.pcap
+-- [0] /results/holdout/cases/holdout-011.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-012.pcap
+-- [0] /results/holdout/cases/holdout-012.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-013.pcap
+-- [0] /results/holdout/cases/holdout-013.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-014.pcap
+-- [0] /results/holdout/cases/holdout-014.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-015.pcap
+-- [0] /results/holdout/cases/holdout-015.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-016.pcap
+-- [0] /results/holdout/cases/holdout-016.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-017.pcap
+-- [0] /results/holdout/cases/holdout-017.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-018.pcap
+-- [0] /results/holdout/cases/holdout-018.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-019.pcap
+-- [0] /results/holdout/cases/holdout-019.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-020.pcap
+-- [0] /results/holdout/cases/holdout-020.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-021.pcap
+-- [0] /results/holdout/cases/holdout-021.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-022.pcap
+-- [0] /results/holdout/cases/holdout-022.pcap
+Retry queue interval is: 200 ms
+++ [0] /results/holdout/cases/holdout-023.pcap
+-- [0] /results/holdout/cases/holdout-023.pcap
+--------------------------------------------------
+Packet Statistics
+--------------------------------------------------
+daq
+                    pcaps: 24
+                 received: 892
+                 analyzed: 892
+                    allow: 892
+                 rx_bytes: 55931
+--------------------------------------------------
+codec
+                    total: 892         	(100.000%)
+                      eth: 892         	(100.000%)
+                    icmp4: 133         	( 14.910%)
+                     ipv4: 892         	(100.000%)
+                      tcp: 759         	( 85.090%)
+--------------------------------------------------
+Module Statistics
+--------------------------------------------------
+ac_bnfa
+                 searches: 74
+                  matches: 17
+                    bytes: 602
+--------------------------------------------------
+binder
+              raw_packets: 262
+                new_flows: 75
+                 no_match: 195
+                 inspects: 337
+--------------------------------------------------
+detection
+                 analyzed: 892
+               hard_evals: 966
+             pdu_searches: 74
+                   alerts: 98
+             total_alerts: 98
+                   logged: 98
+                buf_dumps: 8
+--------------------------------------------------
+http_inspect
+                    flows: 71
+                    scans: 358
+              reassembles: 358
+              inspections: 358
+                 requests: 71
+                responses: 71
+             get_requests: 68
+            post_requests: 3
+           request_bodies: 3
+       uri_normalizations: 8
+  max_concurrent_sessions: 1
+              total_bytes: 6645
+--------------------------------------------------
+ips_actions
+                    alert: 98
+--------------------------------------------------
+port_scan
+                  packets: 892
+                 trackers: 46
+--------------------------------------------------
+search_engine
+               max_queued: 3
+            total_flushed: 14
+            total_inserts: 17
+             total_unique: 14
+     non_qualified_events: 885
+         qualified_events: 95
+--------------------------------------------------
+stream
+                    flows: 75
+             total_prunes: 71
+            closed_prunes: 71
+--------------------------------------------------
+stream_icmp
+                 sessions: 4
+                      max: 1
+                  created: 4
+                 released: 4
+--------------------------------------------------
+stream_tcp
+                 sessions: 71
+                      max: 32
+                  created: 71
+                 released: 71
+             instantiated: 71
+                   setups: 71
+         syn_ack_trackers: 71
+              segs_queued: 142
+            segs_released: 142
+                segs_used: 142
+          rebuilt_packets: 358
+            rebuilt_bytes: 7497
+                 syn_acks: 71
+                     fins: 142
+                 max_segs: 1
+                max_bytes: 163
+--------------------------------------------------
+Summary Statistics
+--------------------------------------------------
+timing
+                  runtime: 00:00:00
+                  seconds: 0.580395
+                 pkts/sec: 1537
+                Mbits/sec: 1
+o")~   Snort exiting

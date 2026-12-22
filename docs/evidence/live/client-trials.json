@@ -1,0 +1,49 @@
+{
+  "origin": "controlled-live-lab",
+  "trials": [
+    {
+      "scenario": "normal-http",
+      "started_at": "2026-11-30T16:44:58.014033+00:00",
+      "uri": "/",
+      "http_status": 200,
+      "target": "172.30.86.20",
+      "safe_target": true
+    },
+    {
+      "scenario": "benign-marker",
+      "started_at": "2026-11-30T16:44:58.226730+00:00",
+      "uri": "/lab-marker",
+      "http_status": 200,
+      "target": "172.30.86.20",
+      "safe_target": true
+    },
+    {
+      "scenario": "sqli-pattern",
+      "started_at": "2026-11-30T16:44:58.378345+00:00",
+      "uri": "/search?q=1%20UNION%20SELECT%20test",
+      "http_status": 200,
+      "target": "172.30.86.20",
+      "safe_target": true
+    },
+    {
+      "scenario": "xss-pattern",
+      "started_at": "2026-11-30T16:44:58.530431+00:00",
+      "uri": "/search?q=%3Cscript%3Elab%3C/script%3E",
+      "http_status": 200,
+      "target": "172.30.86.20",
+      "safe_target": true
+    },
+    {
+      "scenario": "icmp-rate",
+      "packets_sent": 32,
+      "max_rate_pps": 20,
+      "target": "172.30.86.20"
+    },
+    {
+      "scenario": "syn-rate",
+      "packets_sent": 32,
+      "max_rate_pps": 20,
+      "target": "172.30.86.20"
+    }
+  ]
+}

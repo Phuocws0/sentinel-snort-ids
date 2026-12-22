@@ -1,0 +1,17 @@
+{
+  "verified_utc": "2026-11-30T16:24:26.462020+00:00",
+  "engine_output": "real-snort-on-synthetic-pcap",
+  "alert_count": 25,
+  "observed_sids": [
+    1000001,
+    1000002,
+    1000003,
+    1000004,
+    1000005
+  ],
+  "missing_sids": [],
+  "normal_http_alerts": 0,
+  "pcap_sha256": "c09b504f991b915f362971003fb98ec71212399d2fb6c428ac40cc891f314ea9",
+  "alerts_sha256": "fabab430b4b319f419f74e774694828132b795ef9b26d94d4c9ba908b3496740",
+  "note": "Smoke test chữ ký; không phải ước lượng precision/recall hay hiệu năng mạng thực."
+}

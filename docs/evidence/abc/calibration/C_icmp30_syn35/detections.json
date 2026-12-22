@@ -1,0 +1,152 @@
+[
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-000",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-001",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-002",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-003",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-004",
+    "first_alert_utc": null,
+    "seconds_from_first_packet": null,
+    "matching_alerts": 0,
+    "rules": []
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-005",
+    "first_alert_utc": "2026-12-22T00:10:03.000000+00:00",
+    "seconds_from_first_packet": 3.0,
+    "matching_alerts": 8,
+    "rules": [
+      "1:1000001:2"
+    ]
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-006",
+    "first_alert_utc": "2026-12-22T00:12:03.000000+00:00",
+    "seconds_from_first_packet": 3.0,
+    "matching_alerts": 22,
+    "rules": [
+      "1:1000001:2"
+    ]
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-007",
+    "first_alert_utc": "2026-12-22T00:14:03.500000+00:00",
+    "seconds_from_first_packet": 3.5,
+    "matching_alerts": 15,
+    "rules": [
+      "1:1000002:2"
+    ]
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-008",
+    "first_alert_utc": "2026-12-22T00:16:01.000000+00:00",
+    "seconds_from_first_packet": 1.0,
+    "matching_alerts": 1,
+    "rules": [
+      "122:1:1"
+    ]
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-009",
+    "first_alert_utc": "2026-12-22T00:18:10.000000+00:00",
+    "seconds_from_first_packet": 10.0,
+    "matching_alerts": 1,
+    "rules": [
+      "122:1:1"
+    ]
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-010",
+    "first_alert_utc": "2026-12-22T00:20:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000003:2"
+    ]
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-011",
+    "first_alert_utc": "2026-12-22T00:22:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000010:1"
+    ]
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-012",
+    "first_alert_utc": "2026-12-22T00:24:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000004:2"
+    ]
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-013",
+    "first_alert_utc": "2026-12-22T00:26:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000011:1"
+    ]
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-014",
+    "first_alert_utc": "2026-12-22T00:28:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000012:1"
+    ]
+  },
+  {
+    "config": "C_icmp30_syn35",
+    "run_id": "calibration-015",
+    "first_alert_utc": "2026-12-22T00:30:00.003000+00:00",
+    "seconds_from_first_packet": 0.003,
+    "matching_alerts": 1,
+    "rules": [
+      "1:1000015:1"
+    ]
+  }
+]
