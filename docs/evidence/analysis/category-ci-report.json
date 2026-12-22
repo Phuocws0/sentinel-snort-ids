@@ -1,0 +1,4585 @@
+{
+  "origin": "verified-category-and-ci-analysis",
+  "ci_method": "Wilson 95% score interval for Precision, Recall, FPR; deterministic percentile bootstrap 95% (2000 draws, seed 42) for F1.",
+  "note": "Small sample sizes (n=13 to n=48) yield wide confidence intervals; report point estimates together with 95% CI.",
+  "datasets": [
+    {
+      "dataset": "benchmark-ab",
+      "title": "A/B Baseline Benchmark (44 constructed trials/config)",
+      "source_file": "docs/evidence/benchmark/trials.csv",
+      "source_sha256": "c0542ddf6d299e0f620f027d3b1f11c913d7e263d339374904d2e7b06f7f0a71",
+      "configs": [
+        {
+          "config": "A_baseline",
+          "n": 44,
+          "tp": 26,
+          "fp": 18,
+          "tn": 0,
+          "fn": 0,
+          "precision": 0.5909090909090909,
+          "precision_ci": [
+            0.4441,
+            0.7231
+          ],
+          "recall": 1.0,
+          "recall_ci": [
+            0.8713,
+            1.0
+          ],
+          "fpr": 1.0,
+          "fpr_ci": [
+            0.8241,
+            1.0
+          ],
+          "f1": 0.7428571428571429,
+          "f1_ci": [
+            0.6032,
+            0.8421
+          ]
+        },
+        {
+          "config": "B_tuned",
+          "n": 44,
+          "tp": 20,
+          "fp": 2,
+          "tn": 16,
+          "fn": 6,
+          "precision": 0.9090909090909091,
+          "precision_ci": [
+            0.7219,
+            0.9747
+          ],
+          "recall": 0.7692307692307693,
+          "recall_ci": [
+            0.5795,
+            0.8897
+          ],
+          "fpr": 0.1111111111111111,
+          "fpr_ci": [
+            0.031,
+            0.328
+          ],
+          "f1": 0.8333333333333334,
+          "f1_ci": [
+            0.6857,
+            0.9303
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-21",
+            "icmp-32",
+            "icmp-40",
+            "syn-21",
+            "syn-32",
+            "syn-40"
+          ],
+          "config": "A_baseline",
+          "n": 12,
+          "tp": 12,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 12,
+          "total": 12,
+          "recall": 1.0,
+          "recall_ci": [
+            0.7575,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.7575,
+            1.0
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-21",
+            "icmp-32",
+            "icmp-40",
+            "syn-21",
+            "syn-32",
+            "syn-40"
+          ],
+          "config": "B_tuned",
+          "n": 12,
+          "tp": 12,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 12,
+          "total": 12,
+          "recall": 1.0,
+          "recall_ci": [
+            0.7575,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.7575,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "slow-scan"
+          ],
+          "config": "A_baseline",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "slow-scan"
+          ],
+          "config": "B_tuned",
+          "n": 2,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 0,
+          "total": 2,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.6576
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0,
+            0.6576
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sqli-lowercase",
+            "sqli-other-pattern",
+            "sqli-union"
+          ],
+          "config": "A_baseline",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sqli-lowercase",
+            "sqli-other-pattern",
+            "sqli-union"
+          ],
+          "config": "B_tuned",
+          "n": 6,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 4,
+          "total": 6,
+          "recall": 0.6666666666666666,
+          "recall_ci": [
+            0.3,
+            0.9032
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3,
+            0.9032
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-other-pattern",
+            "xss-script",
+            "xss-uppercase"
+          ],
+          "config": "A_baseline",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-other-pattern",
+            "xss-script",
+            "xss-uppercase"
+          ],
+          "config": "B_tuned",
+          "n": 6,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 4,
+          "total": 6,
+          "recall": 0.6666666666666666,
+          "recall_ci": [
+            0.3,
+            0.9032
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3,
+            0.9032
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "benign-marker",
+            "benign-ping-1",
+            "benign-ping-10",
+            "benign-ping-5",
+            "legitimate-http-burst",
+            "normal-encoded-text",
+            "normal-home",
+            "normal-search",
+            "normal-union-word"
+          ],
+          "config": "A_baseline",
+          "n": 18,
+          "tp": 0,
+          "fp": 18,
+          "tn": 0,
+          "fn": 0,
+          "detected": 18,
+          "total": 18,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 1.0,
+          "fpr_ci": [
+            0.8241,
+            1.0
+          ],
+          "rate_ci": [
+            0.8241,
+            1.0
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "benign-marker",
+            "benign-ping-1",
+            "benign-ping-10",
+            "benign-ping-5",
+            "legitimate-http-burst",
+            "normal-encoded-text",
+            "normal-home",
+            "normal-search",
+            "normal-union-word"
+          ],
+          "config": "B_tuned",
+          "n": 18,
+          "tp": 0,
+          "fp": 2,
+          "tn": 16,
+          "fn": 0,
+          "detected": 2,
+          "total": 18,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.1111111111111111,
+          "fpr_ci": [
+            0.031,
+            0.328
+          ],
+          "rate_ci": [
+            0.031,
+            0.328
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "abc-holdout",
+      "title": "A/B/C Calibrated Holdout (24 constructed trials/config)",
+      "source_file": "docs/evidence/abc/trials.csv",
+      "source_sha256": "3348d32bbcb465c1fcd4643e47befc665b03177fd766549ecda1d8f7ff3126ab",
+      "configs": [
+        {
+          "config": "A_baseline",
+          "n": 24,
+          "tp": 12,
+          "fp": 12,
+          "tn": 0,
+          "fn": 0,
+          "precision": 0.5,
+          "precision_ci": [
+            0.3143,
+            0.6857
+          ],
+          "recall": 1.0,
+          "recall_ci": [
+            0.7575,
+            1.0
+          ],
+          "fpr": 1.0,
+          "fpr_ci": [
+            0.7575,
+            1.0
+          ],
+          "f1": 0.6666666666666666,
+          "f1_ci": [
+            0.4988,
+            0.8293
+          ]
+        },
+        {
+          "config": "B_tuned",
+          "n": 24,
+          "tp": 5,
+          "fp": 4,
+          "tn": 8,
+          "fn": 7,
+          "precision": 0.5555555555555556,
+          "precision_ci": [
+            0.2667,
+            0.8112
+          ],
+          "recall": 0.4166666666666667,
+          "recall_ci": [
+            0.1933,
+            0.6805
+          ],
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.1381,
+            0.6094
+          ],
+          "f1": 0.47619047619047616,
+          "f1_ci": [
+            0.2,
+            0.7001
+          ]
+        },
+        {
+          "config": "C_improved",
+          "n": 24,
+          "tp": 12,
+          "fp": 3,
+          "tn": 9,
+          "fn": 0,
+          "precision": 0.8,
+          "precision_ci": [
+            0.5481,
+            0.9295
+          ],
+          "recall": 1.0,
+          "recall_ci": [
+            0.7575,
+            1.0
+          ],
+          "fpr": 0.25,
+          "fpr_ci": [
+            0.0889,
+            0.5323
+          ],
+          "f1": 0.8888888888888888,
+          "f1_ci": [
+            0.7407,
+            1.0
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "A_baseline",
+          "n": 4,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 4,
+          "total": 4,
+          "recall": 1.0,
+          "recall_ci": [
+            0.5101,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.5101,
+            1.0
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "B_tuned",
+          "n": 4,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 4,
+          "total": 4,
+          "recall": 1.0,
+          "recall_ci": [
+            0.5101,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.5101,
+            1.0
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "C_improved",
+          "n": 4,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 4,
+          "total": 4,
+          "recall": 1.0,
+          "recall_ci": [
+            0.5101,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.5101,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "A_baseline",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "B_tuned",
+          "n": 2,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 0,
+          "total": 2,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.6576
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0,
+            0.6576
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "C_improved",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-comparison",
+            "sql-union"
+          ],
+          "config": "A_baseline",
+          "n": 3,
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 3,
+          "total": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.4385,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.4385,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-comparison",
+            "sql-union"
+          ],
+          "config": "B_tuned",
+          "n": 3,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 3,
+          "detected": 0,
+          "total": 3,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.5615
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0,
+            0.5615
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-comparison",
+            "sql-union"
+          ],
+          "config": "C_improved",
+          "n": 3,
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 3,
+          "total": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.4385,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.4385,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-attribute",
+            "xss-body",
+            "xss-tag"
+          ],
+          "config": "A_baseline",
+          "n": 3,
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 3,
+          "total": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.4385,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.4385,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-attribute",
+            "xss-body",
+            "xss-tag"
+          ],
+          "config": "B_tuned",
+          "n": 3,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 1,
+          "total": 3,
+          "recall": 0.3333333333333333,
+          "recall_ci": [
+            0.0615,
+            0.7923
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0615,
+            0.7923
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-attribute",
+            "xss-body",
+            "xss-tag"
+          ],
+          "config": "C_improved",
+          "n": 3,
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 3,
+          "total": 3,
+          "recall": 1.0,
+          "recall_ci": [
+            0.4385,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.4385,
+            1.0
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-scan",
+            "benign-code-search",
+            "benign-http-burst",
+            "benign-ping",
+            "normal-form",
+            "normal-home",
+            "normal-marker",
+            "normal-markup",
+            "normal-query"
+          ],
+          "config": "A_baseline",
+          "n": 12,
+          "tp": 0,
+          "fp": 12,
+          "tn": 0,
+          "fn": 0,
+          "detected": 12,
+          "total": 12,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 1.0,
+          "fpr_ci": [
+            0.7575,
+            1.0
+          ],
+          "rate_ci": [
+            0.7575,
+            1.0
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-scan",
+            "benign-code-search",
+            "benign-http-burst",
+            "benign-ping",
+            "normal-form",
+            "normal-home",
+            "normal-marker",
+            "normal-markup",
+            "normal-query"
+          ],
+          "config": "B_tuned",
+          "n": 12,
+          "tp": 0,
+          "fp": 4,
+          "tn": 8,
+          "fn": 0,
+          "detected": 4,
+          "total": 12,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.1381,
+            0.6094
+          ],
+          "rate_ci": [
+            0.1381,
+            0.6094
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-scan",
+            "benign-code-search",
+            "benign-http-burst",
+            "benign-ping",
+            "normal-form",
+            "normal-home",
+            "normal-marker",
+            "normal-markup",
+            "normal-query"
+          ],
+          "config": "C_improved",
+          "n": 12,
+          "tp": 0,
+          "fp": 3,
+          "tn": 9,
+          "fn": 0,
+          "detected": 3,
+          "total": 12,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.25,
+          "fpr_ci": [
+            0.0889,
+            0.5323
+          ],
+          "rate_ci": [
+            0.0889,
+            0.5323
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "mixed-live",
+      "title": "Mixed-Live Docker Lab (13 concurrent workloads/config)",
+      "source_file": "docs/evidence/mixed/trials.csv",
+      "source_sha256": "e8b90f939e05f18a37d6c4f5cb71313338725ff686c6072b9232f31a342ba777",
+      "configs": [
+        {
+          "config": "B_replay",
+          "n": 13,
+          "tp": 3,
+          "fp": 2,
+          "tn": 4,
+          "fn": 4,
+          "precision": 0.6,
+          "precision_ci": [
+            0.2307,
+            0.8824
+          ],
+          "recall": 0.42857142857142855,
+          "recall_ci": [
+            0.1582,
+            0.7495
+          ],
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.0968,
+            0.7
+          ],
+          "f1": 0.5,
+          "f1_ci": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "config": "C_live",
+          "n": 13,
+          "tp": 6,
+          "fp": 2,
+          "tn": 4,
+          "fn": 1,
+          "precision": 0.75,
+          "precision_ci": [
+            0.4093,
+            0.9285
+          ],
+          "recall": 0.8571428571428571,
+          "recall_ci": [
+            0.4869,
+            0.9743
+          ],
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.0968,
+            0.7
+          ],
+          "f1": 0.8,
+          "f1_ci": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "config": "C_replay",
+          "n": 13,
+          "tp": 6,
+          "fp": 2,
+          "tn": 4,
+          "fn": 1,
+          "precision": 0.75,
+          "precision_ci": [
+            0.4093,
+            0.9285
+          ],
+          "recall": 0.8571428571428571,
+          "recall_ci": [
+            0.4869,
+            0.9743
+          ],
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.0968,
+            0.7
+          ],
+          "f1": 0.8,
+          "f1_ci": [
+            0.5,
+            1.0
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "B_replay",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "C_live",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "C_replay",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "slow-port-scan"
+          ],
+          "config": "B_replay",
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 0,
+          "total": 1,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.7935
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0,
+            0.7935
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "slow-port-scan"
+          ],
+          "config": "C_live",
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 0,
+          "total": 1,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.7935
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0,
+            0.7935
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "slow-port-scan"
+          ],
+          "config": "C_replay",
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 0,
+          "total": 1,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.7935
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0,
+            0.7935
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "B_replay",
+          "n": 2,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 0,
+          "total": 2,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.6576
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0,
+            0.6576
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "C_live",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "C_replay",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "B_replay",
+          "n": 2,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 1,
+          "total": 2,
+          "recall": 0.5,
+          "recall_ci": [
+            0.0945,
+            0.9055
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0945,
+            0.9055
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "C_live",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "C_replay",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-scan",
+            "benign-code-search",
+            "benign-marker",
+            "benign-ping",
+            "legitimate-http-burst",
+            "normal-http"
+          ],
+          "config": "B_replay",
+          "n": 6,
+          "tp": 0,
+          "fp": 2,
+          "tn": 4,
+          "fn": 0,
+          "detected": 2,
+          "total": 6,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.0968,
+            0.7
+          ],
+          "rate_ci": [
+            0.0968,
+            0.7
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-scan",
+            "benign-code-search",
+            "benign-marker",
+            "benign-ping",
+            "legitimate-http-burst",
+            "normal-http"
+          ],
+          "config": "C_live",
+          "n": 6,
+          "tp": 0,
+          "fp": 2,
+          "tn": 4,
+          "fn": 0,
+          "detected": 2,
+          "total": 6,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.0968,
+            0.7
+          ],
+          "rate_ci": [
+            0.0968,
+            0.7
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-scan",
+            "benign-code-search",
+            "benign-marker",
+            "benign-ping",
+            "legitimate-http-burst",
+            "normal-http"
+          ],
+          "config": "C_replay",
+          "n": 6,
+          "tp": 0,
+          "fp": 2,
+          "tn": 4,
+          "fn": 0,
+          "detected": 2,
+          "total": 6,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.0968,
+            0.7
+          ],
+          "rate_ci": [
+            0.0968,
+            0.7
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "ml-adaptation-holdout",
+      "title": "ML Adaptation Holdout (48 session-separated workloads)",
+      "source_file": "docs/evidence/ml-adaptation/report.json",
+      "source_sha256": "af60e2d804970e089ccf3a77f769ced5310724c29d2d50f276a8ab53254e7979",
+      "configs": [
+        {
+          "config": "Hybrid_OR",
+          "n": 48,
+          "tp": 23,
+          "fp": 8,
+          "tn": 16,
+          "fn": 1,
+          "precision": 0.7419354838709677,
+          "precision_ci": [
+            0.5675,
+            0.863
+          ],
+          "recall": 0.9583333333333334,
+          "recall_ci": [
+            0.7976,
+            0.9926
+          ],
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.1797,
+            0.5329
+          ],
+          "f1": 0.8363636363636363,
+          "f1_ci": [
+            0.717,
+            0.9333
+          ]
+        },
+        {
+          "config": "Hybrid_Selected",
+          "n": 48,
+          "tp": 23,
+          "fp": 5,
+          "tn": 19,
+          "fn": 1,
+          "precision": 0.8214285714285714,
+          "precision_ci": [
+            0.6441,
+            0.9212
+          ],
+          "recall": 0.9583333333333334,
+          "recall_ci": [
+            0.7976,
+            0.9926
+          ],
+          "fpr": 0.20833333333333334,
+          "fpr_ci": [
+            0.0924,
+            0.4047
+          ],
+          "f1": 0.8846153846153846,
+          "f1_ci": [
+            0.7805,
+            0.9677
+          ]
+        },
+        {
+          "config": "Public_Frozen",
+          "n": 48,
+          "tp": 9,
+          "fp": 8,
+          "tn": 16,
+          "fn": 15,
+          "precision": 0.5294117647058824,
+          "precision_ci": [
+            0.3096,
+            0.7383
+          ],
+          "recall": 0.375,
+          "recall_ci": [
+            0.2116,
+            0.5729
+          ],
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.1797,
+            0.5329
+          ],
+          "f1": 0.43902439024390244,
+          "f1_ci": [
+            0.238,
+            0.6154
+          ]
+        },
+        {
+          "config": "Snort_C",
+          "n": 48,
+          "tp": 17,
+          "fp": 3,
+          "tn": 21,
+          "fn": 7,
+          "precision": 0.85,
+          "precision_ci": [
+            0.6396,
+            0.9476
+          ],
+          "recall": 0.7083333333333334,
+          "recall_ci": [
+            0.5083,
+            0.8509
+          ],
+          "fpr": 0.125,
+          "fpr_ci": [
+            0.0434,
+            0.31
+          ],
+          "f1": 0.7727272727272727,
+          "f1_ci": [
+            0.6153,
+            0.8936
+          ]
+        },
+        {
+          "config": "Snort_Gate",
+          "n": 48,
+          "tp": 17,
+          "fp": 0,
+          "tn": 24,
+          "fn": 7,
+          "precision": 1.0,
+          "precision_ci": [
+            0.8157,
+            1.0
+          ],
+          "recall": 0.7083333333333334,
+          "recall_ci": [
+            0.5083,
+            0.8509
+          ],
+          "fpr": 0.0,
+          "fpr_ci": [
+            0.0,
+            0.138
+          ],
+          "f1": 0.8292682926829268,
+          "f1_ci": [
+            0.6857,
+            0.9333
+          ]
+        },
+        {
+          "config": "lab14",
+          "n": 48,
+          "tp": 22,
+          "fp": 8,
+          "tn": 16,
+          "fn": 2,
+          "precision": 0.7333333333333333,
+          "precision_ci": [
+            0.5555,
+            0.8582
+          ],
+          "recall": 0.9166666666666666,
+          "recall_ci": [
+            0.7415,
+            0.9768
+          ],
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.1797,
+            0.5329
+          ],
+          "f1": 0.8148148148148148,
+          "f1_ci": [
+            0.6809,
+            0.918
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Hybrid_OR",
+          "n": 6,
+          "tp": 5,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 5,
+          "total": 6,
+          "recall": 0.8333333333333334,
+          "recall_ci": [
+            0.4365,
+            0.9699
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.4365,
+            0.9699
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Hybrid_Selected",
+          "n": 6,
+          "tp": 5,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 5,
+          "total": 6,
+          "recall": 0.8333333333333334,
+          "recall_ci": [
+            0.4365,
+            0.9699
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.4365,
+            0.9699
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Public_Frozen",
+          "n": 6,
+          "tp": 3,
+          "fp": 0,
+          "tn": 0,
+          "fn": 3,
+          "detected": 3,
+          "total": 6,
+          "recall": 0.5,
+          "recall_ci": [
+            0.1876,
+            0.8124
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.1876,
+            0.8124
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Snort_C",
+          "n": 6,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 4,
+          "total": 6,
+          "recall": 0.6666666666666666,
+          "recall_ci": [
+            0.3,
+            0.9032
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3,
+            0.9032
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Snort_Gate",
+          "n": 6,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 4,
+          "total": 6,
+          "recall": 0.6666666666666666,
+          "recall_ci": [
+            0.3,
+            0.9032
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3,
+            0.9032
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "lab14",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "Hybrid_OR",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "Hybrid_Selected",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "Public_Frozen",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "Snort_C",
+          "n": 6,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "detected": 1,
+          "total": 6,
+          "recall": 0.16666666666666666,
+          "recall_ci": [
+            0.0301,
+            0.5635
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0301,
+            0.5635
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "Snort_Gate",
+          "n": 6,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "detected": 1,
+          "total": 6,
+          "recall": 0.16666666666666666,
+          "recall_ci": [
+            0.0301,
+            0.5635
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0301,
+            0.5635
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "lab14",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Hybrid_OR",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Hybrid_Selected",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Public_Frozen",
+          "n": 6,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 6,
+          "detected": 0,
+          "total": 6,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.3903
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0,
+            0.3903
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Snort_C",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Snort_Gate",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "lab14",
+          "n": 6,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 4,
+          "total": 6,
+          "recall": 0.6666666666666666,
+          "recall_ci": [
+            0.3,
+            0.9032
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3,
+            0.9032
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Hybrid_OR",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Hybrid_Selected",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Public_Frozen",
+          "n": 6,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 6,
+          "detected": 0,
+          "total": 6,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.3903
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0,
+            0.3903
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Snort_C",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Snort_Gate",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "lab14",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-probe",
+            "authorized-scan",
+            "benign-ping",
+            "code-search",
+            "http-browse",
+            "http-burst",
+            "normal-get",
+            "normal-post"
+          ],
+          "config": "Hybrid_OR",
+          "n": 24,
+          "tp": 0,
+          "fp": 8,
+          "tn": 16,
+          "fn": 0,
+          "detected": 8,
+          "total": 24,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.1797,
+            0.5329
+          ],
+          "rate_ci": [
+            0.1797,
+            0.5329
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-probe",
+            "authorized-scan",
+            "benign-ping",
+            "code-search",
+            "http-browse",
+            "http-burst",
+            "normal-get",
+            "normal-post"
+          ],
+          "config": "Hybrid_Selected",
+          "n": 24,
+          "tp": 0,
+          "fp": 5,
+          "tn": 19,
+          "fn": 0,
+          "detected": 5,
+          "total": 24,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.20833333333333334,
+          "fpr_ci": [
+            0.0924,
+            0.4047
+          ],
+          "rate_ci": [
+            0.0924,
+            0.4047
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-probe",
+            "authorized-scan",
+            "benign-ping",
+            "code-search",
+            "http-browse",
+            "http-burst",
+            "normal-get",
+            "normal-post"
+          ],
+          "config": "Public_Frozen",
+          "n": 24,
+          "tp": 0,
+          "fp": 8,
+          "tn": 16,
+          "fn": 0,
+          "detected": 8,
+          "total": 24,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.1797,
+            0.5329
+          ],
+          "rate_ci": [
+            0.1797,
+            0.5329
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-probe",
+            "authorized-scan",
+            "benign-ping",
+            "code-search",
+            "http-browse",
+            "http-burst",
+            "normal-get",
+            "normal-post"
+          ],
+          "config": "Snort_C",
+          "n": 24,
+          "tp": 0,
+          "fp": 3,
+          "tn": 21,
+          "fn": 0,
+          "detected": 3,
+          "total": 24,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.125,
+          "fpr_ci": [
+            0.0434,
+            0.31
+          ],
+          "rate_ci": [
+            0.0434,
+            0.31
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-probe",
+            "authorized-scan",
+            "benign-ping",
+            "code-search",
+            "http-browse",
+            "http-burst",
+            "normal-get",
+            "normal-post"
+          ],
+          "config": "Snort_Gate",
+          "n": 24,
+          "tp": 0,
+          "fp": 0,
+          "tn": 24,
+          "fn": 0,
+          "detected": 0,
+          "total": 24,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.0,
+          "fpr_ci": [
+            0.0,
+            0.138
+          ],
+          "rate_ci": [
+            0.0,
+            0.138
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-probe",
+            "authorized-scan",
+            "benign-ping",
+            "code-search",
+            "http-browse",
+            "http-burst",
+            "normal-get",
+            "normal-post"
+          ],
+          "config": "lab14",
+          "n": 24,
+          "tp": 0,
+          "fp": 8,
+          "tn": 16,
+          "fn": 0,
+          "detected": 8,
+          "total": 24,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.1797,
+            0.5329
+          ],
+          "rate_ci": [
+            0.1797,
+            0.5329
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "ml-calibration-holdout",
+      "title": "ML Calibration Holdout (48 workloads · q75 + Platt)",
+      "source_file": "docs/evidence/ml-calibration/report.json",
+      "source_sha256": "e30b2d9d911d48e27b30b5e32c6debd7a99f043b803981a2cbf2f7eaaea65465",
+      "configs": [
+        {
+          "config": "Baseline_Hybrid",
+          "n": 48,
+          "tp": 23,
+          "fp": 5,
+          "tn": 19,
+          "fn": 1,
+          "precision": 0.8214285714285714,
+          "precision_ci": [
+            0.6441,
+            0.9212
+          ],
+          "recall": 0.9583333333333334,
+          "recall_ci": [
+            0.7976,
+            0.9926
+          ],
+          "fpr": 0.20833333333333334,
+          "fpr_ci": [
+            0.0924,
+            0.4047
+          ],
+          "f1": 0.8846153846153846,
+          "f1_ci": [
+            0.7805,
+            0.9677
+          ]
+        },
+        {
+          "config": "Baseline_ML_Max",
+          "n": 48,
+          "tp": 22,
+          "fp": 8,
+          "tn": 16,
+          "fn": 2,
+          "precision": 0.7333333333333333,
+          "precision_ci": [
+            0.5555,
+            0.8582
+          ],
+          "recall": 0.9166666666666666,
+          "recall_ci": [
+            0.7415,
+            0.9768
+          ],
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.1797,
+            0.5329
+          ],
+          "f1": 0.8148148148148148,
+          "f1_ci": [
+            0.6809,
+            0.918
+          ]
+        },
+        {
+          "config": "Calibrated_Hybrid",
+          "n": 48,
+          "tp": 23,
+          "fp": 5,
+          "tn": 19,
+          "fn": 1,
+          "precision": 0.8214285714285714,
+          "precision_ci": [
+            0.6441,
+            0.9212
+          ],
+          "recall": 0.9583333333333334,
+          "recall_ci": [
+            0.7976,
+            0.9926
+          ],
+          "fpr": 0.20833333333333334,
+          "fpr_ci": [
+            0.0924,
+            0.4047
+          ],
+          "f1": 0.8846153846153846,
+          "f1_ci": [
+            0.7805,
+            0.9677
+          ]
+        },
+        {
+          "config": "Calibrated_ML",
+          "n": 48,
+          "tp": 22,
+          "fp": 8,
+          "tn": 16,
+          "fn": 2,
+          "precision": 0.7333333333333333,
+          "precision_ci": [
+            0.5555,
+            0.8582
+          ],
+          "recall": 0.9166666666666666,
+          "recall_ci": [
+            0.7415,
+            0.9768
+          ],
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.1797,
+            0.5329
+          ],
+          "f1": 0.8148148148148148,
+          "f1_ci": [
+            0.6809,
+            0.918
+          ]
+        },
+        {
+          "config": "Snort_C",
+          "n": 48,
+          "tp": 17,
+          "fp": 3,
+          "tn": 21,
+          "fn": 7,
+          "precision": 0.85,
+          "precision_ci": [
+            0.6396,
+            0.9476
+          ],
+          "recall": 0.7083333333333334,
+          "recall_ci": [
+            0.5083,
+            0.8509
+          ],
+          "fpr": 0.125,
+          "fpr_ci": [
+            0.0434,
+            0.31
+          ],
+          "f1": 0.7727272727272727,
+          "f1_ci": [
+            0.6153,
+            0.8936
+          ]
+        },
+        {
+          "config": "Snort_Gate",
+          "n": 48,
+          "tp": 17,
+          "fp": 0,
+          "tn": 24,
+          "fn": 7,
+          "precision": 1.0,
+          "precision_ci": [
+            0.8157,
+            1.0
+          ],
+          "recall": 0.7083333333333334,
+          "recall_ci": [
+            0.5083,
+            0.8509
+          ],
+          "fpr": 0.0,
+          "fpr_ci": [
+            0.0,
+            0.138
+          ],
+          "f1": 0.8292682926829268,
+          "f1_ci": [
+            0.6857,
+            0.9333
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Baseline_Hybrid",
+          "n": 6,
+          "tp": 5,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 5,
+          "total": 6,
+          "recall": 0.8333333333333334,
+          "recall_ci": [
+            0.4365,
+            0.9699
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.4365,
+            0.9699
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Baseline_ML_Max",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Calibrated_Hybrid",
+          "n": 6,
+          "tp": 5,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 5,
+          "total": 6,
+          "recall": 0.8333333333333334,
+          "recall_ci": [
+            0.4365,
+            0.9699
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.4365,
+            0.9699
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Calibrated_ML",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Snort_C",
+          "n": 6,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 4,
+          "total": 6,
+          "recall": 0.6666666666666666,
+          "recall_ci": [
+            0.3,
+            0.9032
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3,
+            0.9032
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Snort_Gate",
+          "n": 6,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 4,
+          "total": 6,
+          "recall": 0.6666666666666666,
+          "recall_ci": [
+            0.3,
+            0.9032
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3,
+            0.9032
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "Baseline_Hybrid",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "Baseline_ML_Max",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "Calibrated_Hybrid",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "Calibrated_ML",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "Snort_C",
+          "n": 6,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "detected": 1,
+          "total": 6,
+          "recall": 0.16666666666666666,
+          "recall_ci": [
+            0.0301,
+            0.5635
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0301,
+            0.5635
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "port-scan",
+            "slow-scan"
+          ],
+          "config": "Snort_Gate",
+          "n": 6,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "detected": 1,
+          "total": 6,
+          "recall": 0.16666666666666666,
+          "recall_ci": [
+            0.0301,
+            0.5635
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0301,
+            0.5635
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Baseline_Hybrid",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Baseline_ML_Max",
+          "n": 6,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 4,
+          "total": 6,
+          "recall": 0.6666666666666666,
+          "recall_ci": [
+            0.3,
+            0.9032
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3,
+            0.9032
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Calibrated_Hybrid",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Calibrated_ML",
+          "n": 6,
+          "tp": 4,
+          "fp": 0,
+          "tn": 0,
+          "fn": 2,
+          "detected": 4,
+          "total": 6,
+          "recall": 0.6666666666666666,
+          "recall_ci": [
+            0.3,
+            0.9032
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3,
+            0.9032
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Snort_C",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Snort_Gate",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Baseline_Hybrid",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Baseline_ML_Max",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Calibrated_Hybrid",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Calibrated_ML",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Snort_C",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Snort_Gate",
+          "n": 6,
+          "tp": 6,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 6,
+          "total": 6,
+          "recall": 1.0,
+          "recall_ci": [
+            0.6097,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.6097,
+            1.0
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-probe",
+            "authorized-scan",
+            "benign-ping",
+            "code-search",
+            "http-browse",
+            "http-burst",
+            "normal-get",
+            "normal-post"
+          ],
+          "config": "Baseline_Hybrid",
+          "n": 24,
+          "tp": 0,
+          "fp": 5,
+          "tn": 19,
+          "fn": 0,
+          "detected": 5,
+          "total": 24,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.20833333333333334,
+          "fpr_ci": [
+            0.0924,
+            0.4047
+          ],
+          "rate_ci": [
+            0.0924,
+            0.4047
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-probe",
+            "authorized-scan",
+            "benign-ping",
+            "code-search",
+            "http-browse",
+            "http-burst",
+            "normal-get",
+            "normal-post"
+          ],
+          "config": "Baseline_ML_Max",
+          "n": 24,
+          "tp": 0,
+          "fp": 8,
+          "tn": 16,
+          "fn": 0,
+          "detected": 8,
+          "total": 24,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.1797,
+            0.5329
+          ],
+          "rate_ci": [
+            0.1797,
+            0.5329
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-probe",
+            "authorized-scan",
+            "benign-ping",
+            "code-search",
+            "http-browse",
+            "http-burst",
+            "normal-get",
+            "normal-post"
+          ],
+          "config": "Calibrated_Hybrid",
+          "n": 24,
+          "tp": 0,
+          "fp": 5,
+          "tn": 19,
+          "fn": 0,
+          "detected": 5,
+          "total": 24,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.20833333333333334,
+          "fpr_ci": [
+            0.0924,
+            0.4047
+          ],
+          "rate_ci": [
+            0.0924,
+            0.4047
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-probe",
+            "authorized-scan",
+            "benign-ping",
+            "code-search",
+            "http-browse",
+            "http-burst",
+            "normal-get",
+            "normal-post"
+          ],
+          "config": "Calibrated_ML",
+          "n": 24,
+          "tp": 0,
+          "fp": 8,
+          "tn": 16,
+          "fn": 0,
+          "detected": 8,
+          "total": 24,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.1797,
+            0.5329
+          ],
+          "rate_ci": [
+            0.1797,
+            0.5329
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-probe",
+            "authorized-scan",
+            "benign-ping",
+            "code-search",
+            "http-browse",
+            "http-burst",
+            "normal-get",
+            "normal-post"
+          ],
+          "config": "Snort_C",
+          "n": 24,
+          "tp": 0,
+          "fp": 3,
+          "tn": 21,
+          "fn": 0,
+          "detected": 3,
+          "total": 24,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.125,
+          "fpr_ci": [
+            0.0434,
+            0.31
+          ],
+          "rate_ci": [
+            0.0434,
+            0.31
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-probe",
+            "authorized-scan",
+            "benign-ping",
+            "code-search",
+            "http-browse",
+            "http-burst",
+            "normal-get",
+            "normal-post"
+          ],
+          "config": "Snort_Gate",
+          "n": 24,
+          "tp": 0,
+          "fp": 0,
+          "tn": 24,
+          "fn": 0,
+          "detected": 0,
+          "total": 24,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.0,
+          "fpr_ci": [
+            0.0,
+            0.138
+          ],
+          "rate_ci": [
+            0.0,
+            0.138
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "ml-calibration-mixed-live",
+      "title": "ML Calibration Mixed-Live (13 workloads · q75 + Platt)",
+      "source_file": "docs/evidence/ml-calibration/report.json",
+      "source_sha256": "e30b2d9d911d48e27b30b5e32c6debd7a99f043b803981a2cbf2f7eaaea65465",
+      "configs": [
+        {
+          "config": "Baseline_Hybrid",
+          "n": 13,
+          "tp": 6,
+          "fp": 4,
+          "tn": 2,
+          "fn": 1,
+          "precision": 0.6,
+          "precision_ci": [
+            0.3127,
+            0.8318
+          ],
+          "recall": 0.8571428571428571,
+          "recall_ci": [
+            0.4869,
+            0.9743
+          ],
+          "fpr": 0.6666666666666666,
+          "fpr_ci": [
+            0.3,
+            0.9032
+          ],
+          "f1": 0.7058823529411765,
+          "f1_ci": [
+            0.4,
+            0.9091
+          ]
+        },
+        {
+          "config": "Baseline_ML_Max",
+          "n": 13,
+          "tp": 7,
+          "fp": 5,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5833333333333334,
+          "precision_ci": [
+            0.3195,
+            0.8067
+          ],
+          "recall": 1.0,
+          "recall_ci": [
+            0.6457,
+            1.0
+          ],
+          "fpr": 0.8333333333333334,
+          "fpr_ci": [
+            0.4365,
+            0.9699
+          ],
+          "f1": 0.7368421052631579,
+          "f1_ci": [
+            0.4706,
+            0.9167
+          ]
+        },
+        {
+          "config": "Calibrated_Hybrid",
+          "n": 13,
+          "tp": 7,
+          "fp": 5,
+          "tn": 1,
+          "fn": 0,
+          "precision": 0.5833333333333334,
+          "precision_ci": [
+            0.3195,
+            0.8067
+          ],
+          "recall": 1.0,
+          "recall_ci": [
+            0.6457,
+            1.0
+          ],
+          "fpr": 0.8333333333333334,
+          "fpr_ci": [
+            0.4365,
+            0.9699
+          ],
+          "f1": 0.7368421052631579,
+          "f1_ci": [
+            0.4706,
+            0.9167
+          ]
+        },
+        {
+          "config": "Calibrated_ML",
+          "n": 13,
+          "tp": 5,
+          "fp": 5,
+          "tn": 1,
+          "fn": 2,
+          "precision": 0.5,
+          "precision_ci": [
+            0.2366,
+            0.7634
+          ],
+          "recall": 0.7142857142857143,
+          "recall_ci": [
+            0.3589,
+            0.9178
+          ],
+          "fpr": 0.8333333333333334,
+          "fpr_ci": [
+            0.4365,
+            0.9699
+          ],
+          "f1": 0.5882352941176471,
+          "f1_ci": [
+            0.2857,
+            0.8183
+          ]
+        },
+        {
+          "config": "Snort_C",
+          "n": 13,
+          "tp": 6,
+          "fp": 2,
+          "tn": 4,
+          "fn": 1,
+          "precision": 0.75,
+          "precision_ci": [
+            0.4093,
+            0.9285
+          ],
+          "recall": 0.8571428571428571,
+          "recall_ci": [
+            0.4869,
+            0.9743
+          ],
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.0968,
+            0.7
+          ],
+          "f1": 0.8,
+          "f1_ci": [
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "config": "Snort_Gate",
+          "n": 13,
+          "tp": 6,
+          "fp": 1,
+          "tn": 5,
+          "fn": 1,
+          "precision": 0.8571428571428571,
+          "precision_ci": [
+            0.4869,
+            0.9743
+          ],
+          "recall": 0.8571428571428571,
+          "recall_ci": [
+            0.4869,
+            0.9743
+          ],
+          "fpr": 0.16666666666666666,
+          "fpr_ci": [
+            0.0301,
+            0.5635
+          ],
+          "f1": 0.8571428571428571,
+          "f1_ci": [
+            0.6,
+            1.0
+          ]
+        }
+      ],
+      "categories": [
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Baseline_Hybrid",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Baseline_ML_Max",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Calibrated_Hybrid",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Calibrated_ML",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Snort_C",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "rate_flood",
+          "category_label": "DoS / Rate Flood",
+          "is_attack": true,
+          "scenarios": [
+            "icmp-rate",
+            "syn-rate"
+          ],
+          "config": "Snort_Gate",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "slow-port-scan"
+          ],
+          "config": "Baseline_Hybrid",
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 0,
+          "total": 1,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.7935
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0,
+            0.7935
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "slow-port-scan"
+          ],
+          "config": "Baseline_ML_Max",
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 1,
+          "total": 1,
+          "recall": 1.0,
+          "recall_ci": [
+            0.2065,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.2065,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "slow-port-scan"
+          ],
+          "config": "Calibrated_Hybrid",
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 1,
+          "total": 1,
+          "recall": 1.0,
+          "recall_ci": [
+            0.2065,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.2065,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "slow-port-scan"
+          ],
+          "config": "Calibrated_ML",
+          "n": 1,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 1,
+          "total": 1,
+          "recall": 1.0,
+          "recall_ci": [
+            0.2065,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.2065,
+            1.0
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "slow-port-scan"
+          ],
+          "config": "Snort_C",
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 0,
+          "total": 1,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.7935
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0,
+            0.7935
+          ]
+        },
+        {
+          "category": "port_scan",
+          "category_label": "Port Scan",
+          "is_attack": true,
+          "scenarios": [
+            "slow-port-scan"
+          ],
+          "config": "Snort_Gate",
+          "n": 1,
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 0,
+          "total": 1,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.7935
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0,
+            0.7935
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Baseline_Hybrid",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Baseline_ML_Max",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Calibrated_Hybrid",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Calibrated_ML",
+          "n": 2,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 1,
+          "total": 2,
+          "recall": 0.5,
+          "recall_ci": [
+            0.0945,
+            0.9055
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0945,
+            0.9055
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Snort_C",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "sqli",
+          "category_label": "SQL Injection",
+          "is_attack": true,
+          "scenarios": [
+            "sql-body",
+            "sql-query"
+          ],
+          "config": "Snort_Gate",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Baseline_Hybrid",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Baseline_ML_Max",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Calibrated_Hybrid",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Calibrated_ML",
+          "n": 2,
+          "tp": 1,
+          "fp": 0,
+          "tn": 0,
+          "fn": 1,
+          "detected": 1,
+          "total": 2,
+          "recall": 0.5,
+          "recall_ci": [
+            0.0945,
+            0.9055
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.0945,
+            0.9055
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Snort_C",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "xss",
+          "category_label": "XSS",
+          "is_attack": true,
+          "scenarios": [
+            "xss-body",
+            "xss-query"
+          ],
+          "config": "Snort_Gate",
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "tn": 0,
+          "fn": 0,
+          "detected": 2,
+          "total": 2,
+          "recall": 1.0,
+          "recall_ci": [
+            0.3424,
+            1.0
+          ],
+          "fpr": null,
+          "fpr_ci": null,
+          "rate_ci": [
+            0.3424,
+            1.0
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-scan",
+            "benign-code-search",
+            "benign-marker",
+            "benign-ping",
+            "legitimate-http-burst",
+            "normal-http"
+          ],
+          "config": "Baseline_Hybrid",
+          "n": 6,
+          "tp": 0,
+          "fp": 4,
+          "tn": 2,
+          "fn": 0,
+          "detected": 4,
+          "total": 6,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.6666666666666666,
+          "fpr_ci": [
+            0.3,
+            0.9032
+          ],
+          "rate_ci": [
+            0.3,
+            0.9032
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-scan",
+            "benign-code-search",
+            "benign-marker",
+            "benign-ping",
+            "legitimate-http-burst",
+            "normal-http"
+          ],
+          "config": "Baseline_ML_Max",
+          "n": 6,
+          "tp": 0,
+          "fp": 5,
+          "tn": 1,
+          "fn": 0,
+          "detected": 5,
+          "total": 6,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.8333333333333334,
+          "fpr_ci": [
+            0.4365,
+            0.9699
+          ],
+          "rate_ci": [
+            0.4365,
+            0.9699
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-scan",
+            "benign-code-search",
+            "benign-marker",
+            "benign-ping",
+            "legitimate-http-burst",
+            "normal-http"
+          ],
+          "config": "Calibrated_Hybrid",
+          "n": 6,
+          "tp": 0,
+          "fp": 5,
+          "tn": 1,
+          "fn": 0,
+          "detected": 5,
+          "total": 6,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.8333333333333334,
+          "fpr_ci": [
+            0.4365,
+            0.9699
+          ],
+          "rate_ci": [
+            0.4365,
+            0.9699
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-scan",
+            "benign-code-search",
+            "benign-marker",
+            "benign-ping",
+            "legitimate-http-burst",
+            "normal-http"
+          ],
+          "config": "Calibrated_ML",
+          "n": 6,
+          "tp": 0,
+          "fp": 5,
+          "tn": 1,
+          "fn": 0,
+          "detected": 5,
+          "total": 6,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.8333333333333334,
+          "fpr_ci": [
+            0.4365,
+            0.9699
+          ],
+          "rate_ci": [
+            0.4365,
+            0.9699
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-scan",
+            "benign-code-search",
+            "benign-marker",
+            "benign-ping",
+            "legitimate-http-burst",
+            "normal-http"
+          ],
+          "config": "Snort_C",
+          "n": 6,
+          "tp": 0,
+          "fp": 2,
+          "tn": 4,
+          "fn": 0,
+          "detected": 2,
+          "total": 6,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.3333333333333333,
+          "fpr_ci": [
+            0.0968,
+            0.7
+          ],
+          "rate_ci": [
+            0.0968,
+            0.7
+          ]
+        },
+        {
+          "category": "benign",
+          "category_label": "Benign (FP check)",
+          "is_attack": false,
+          "scenarios": [
+            "authorized-scan",
+            "benign-code-search",
+            "benign-marker",
+            "benign-ping",
+            "legitimate-http-burst",
+            "normal-http"
+          ],
+          "config": "Snort_Gate",
+          "n": 6,
+          "tp": 0,
+          "fp": 1,
+          "tn": 5,
+          "fn": 0,
+          "detected": 1,
+          "total": 6,
+          "recall": null,
+          "recall_ci": null,
+          "fpr": 0.16666666666666666,
+          "fpr_ci": [
+            0.0301,
+            0.5635
+          ],
+          "rate_ci": [
+            0.0301,
+            0.5635
+          ]
+        }
+      ]
+    }
+  ]
+}

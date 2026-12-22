@@ -259,6 +259,24 @@ def verify_ml():
     print(f"ML PASS · {public['metrics']['n']:,} public held-out flows F1 {public['metrics']['f1']:.4f} · mixed-live "+'; '.join(f"{m['config']} F1 {m['f1']:.3f}" for m in live['metrics']['configs']))
 
 
+def verify_category_ci():
+    path=ROOT/'docs/evidence/analysis/category-ci-report.json'
+    if not path.is_file():
+        return
+    report=json.loads(path.read_text())
+    assert len(report['datasets'])==6
+    for ds in report['datasets']:
+        src=ROOT/ds['source_file']
+        assert digest(src)==ds['source_sha256']
+        assert ds['configs'] and ds['categories']
+        for c in ds['configs']:
+            for key in ('precision_ci','recall_ci','fpr_ci','f1_ci'):
+                ci=c[key]
+                if ci is not None:
+                    assert len(ci)==2 and 0.0<=ci[0]<=ci[1]<=1.0
+    print(f"CATEGORY & CI PASS · {len(report['datasets'])} datasets verified")
+
+
 if __name__=='__main__':
     verify_live();verify_benchmark();verify_abc();verify_mixed(ROOT/'docs/evidence/mixed');verify_mixed(ROOT/'docs/evidence/mixed-repeat');verify_ml()
     from verify_ml_enhanced import verify as verify_enhanced
@@ -267,3 +285,4 @@ if __name__=='__main__':
     verify_adaptation()
     from verify_ml_calibration import verify as verify_calibration
     verify_calibration()
+    verify_category_ci()

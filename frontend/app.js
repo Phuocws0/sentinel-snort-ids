@@ -131,6 +131,24 @@ function renderAdaptation(result) {
   };
   select.addEventListener('change',updateShap);updateShap();
 }
+const ciText = (val, ci) => val == null ? '—' : `${percent(val)}${ci ? ` <small class="muted">[${percent(ci[0])}–${percent(ci[1])}]</small>` : ''}`;
+function renderCategoryTable(categories, title='Kết quả theo nhóm tấn công (Attack Category)') {
+  if(!categories||!categories.length)return '';
+  const rows=categories.map(c=>`<tr><td>${esc(c.category_label)}<br><small class="muted">${esc(c.scenarios.join(', '))}</small></td><td>${esc(c.config)}</td><td>${c.detected}/${c.total}</td><td>${c.is_attack?ciText(c.recall,c.recall_ci):ciText(c.fpr,c.fpr_ci)}</td><td>${c.is_attack?'Recall':'FPR (báo nhầm)'}</td></tr>`).join('');
+  return panel(title,`<div class="table-wrap evaluation-table"><table><thead><tr><th>Nhóm / kịch bản</th><th>Cấu hình</th><th>Số lượt khớp</th><th>Tỷ lệ &amp; CI 95%</th><th>Ý nghĩa</th></tr></thead><tbody>${rows}</tbody></table></div>`);
+}
+function renderCiSummary(data) {
+  if(!data||!data.available)return;
+  $('#content').insertAdjacentHTML('afterbegin',`<section id="ml-category-ci" class="ml-lab-section"><div class="panel-header"><h2>Attack Category &amp; Khoảng tin cậy 95% (CI)</h2><label for="cat-ci-dataset">Tập dữ liệu<select id="cat-ci-dataset">${data.datasets.map(d=>`<option value="${esc(d.dataset)}" ${d.dataset===(state.catCiDataset||'ml-adaptation-holdout')?'selected':''}>${esc(d.title)}</option>`).join('')}</select></label></div><p class="muted">${esc(data.ci_method)} ${esc(data.note)}</p><div id="cat-ci-body"></div></section>`);
+  const sel=$('#cat-ci-dataset');
+  const update=()=>{
+    state.catCiDataset=sel.value;
+    const ds=data.datasets.find(d=>d.dataset===sel.value);if(!ds)return;
+    const cfgRows=ds.configs.map(c=>`<tr><td>${esc(c.config)}</td><td>${c.tp}/${c.fp}/${c.tn}/${c.fn}</td><td>${ciText(c.precision,c.precision_ci)}</td><td>${ciText(c.recall,c.recall_ci)}</td><td>${ciText(c.f1,c.f1_ci)}</td><td>${ciText(c.fpr,c.fpr_ci)}</td></tr>`).join('');
+    $('#cat-ci-body').innerHTML=panel('Chỉ số tổng hợp kèm CI 95%',`<div class="table-wrap evaluation-table"><table><thead><tr><th>Cấu hình</th><th>TP/FP/TN/FN</th><th>Precision [CI 95%]</th><th>Recall [CI 95%]</th><th>F1 [Bootstrap 95%]</th><th>FPR [CI 95%]</th></tr></thead><tbody>${cfgRows}</tbody></table></div>`)+renderCategoryTable(ds.categories);
+  };
+  sel.addEventListener('change',update);update();
+}
 function renderCalibration(cal, caps) {
   if(!cal||!cal.available)return;
   const r=cal.report,s=r.selected;
@@ -242,12 +260,15 @@ async function renderPage() {
     await updateTable();
   } else if(state.page==='ml') {
     $('#content').innerHTML=empty('Đang đọc kết quả ML','Đối chiếu báo cáo huấn luyện và kết quả PCAP đã lưu.');
-    const [result,enhanced,adaptation,calibration,captures]=await Promise.all([api('/api/ml-experiment'),api('/api/ml-enhanced'),api('/api/ml-adaptation'),api('/api/ml-calibration'),api('/api/ml-captures')]);
-    if(state.page===requestedPage){renderMl(result);renderEnhanced(enhanced);renderAdaptation(adaptation);renderCalibration(calibration,captures);}
+    const [result,enhanced,adaptation,calibration,captures,catCi]=await Promise.all([api('/api/ml-experiment'),api('/api/ml-enhanced'),api('/api/ml-adaptation'),api('/api/ml-calibration'),api('/api/ml-captures'),api('/api/category-ci')]);
+    if(state.page===requestedPage){renderMl(result);renderEnhanced(enhanced);renderAdaptation(adaptation);renderCalibration(calibration,captures);renderCiSummary(catCi);}
   } else if(state.page==='evaluation') {
     const m=await api(`/api/evaluation?dataset=${encodeURIComponent(state.dataset)}`);
     if(state.page!==requestedPage||state.dataset!==requestedDataset)return;
     $('#content').innerHTML=`<div class="notice">${m.synthetic?'Các lượt thử bên dưới là fixture mô phỏng để kiểm tra giao diện và công thức. Chưa phải kết quả thực nghiệm Snort.':'Nhãn và kết quả do người nhập cung cấp. Hãy dùng các lượt thử độc lập với dữ liệu tinh chỉnh rule.'}<br>${esc(m.unit)}</div>${m.warning?`<p class="muted">${esc(m.warning)}</p>`:''}<div class="eval-cards">${m.configs.map(c=>`<section class="eval-card"><h3>${esc(c.config)} <small class="muted">· ${c.n} lượt thử</small></h3><div class="confusion">${['tp','fp','tn','fn'].map(k=>`<div>${k.toUpperCase()}<strong>${c[k]}</strong></div>`).join('')}</div><div class="metrics">${[['Precision',c.precision],['Recall',c.recall],['F1',c.f1],['FPR',c.fpr]].map(([k,v])=>`<div>${k}<strong>${percent(v)}</strong></div>`).join('')}</div></section>`).join('')}</div>${!m.configs.length?empty('Chưa có lượt thử có nhãn','Nhập CSV config,run_id,scenario,label,predicted để tính chỉ số.'):''}<div class="notice" style="margin-top:22px">Precision = TP/(TP+FP) · Recall = TP/(TP+FN) · FPR = FP/(FP+TN).<br>Dấu “—” nghĩa là mẫu số bằng 0. Chỉ so sánh trực tiếp các cấu hình trên cùng lượt thử và nhãn.</div><a class="button secondary" href="/samples/evaluation-template.csv" download>Tải CSV mẫu</a>`;
+    const cis=m.confidence_intervals||[];
+    if(cis.length){const ciMap=Object.fromEntries(cis.map(x=>[x.config,x]));const ciRows=m.configs.map(c=>{const x=ciMap[c.config]||{};return `<tr><td>${esc(c.config)}</td><td>${c.n}</td><td>${ciText(c.precision,x.precision_ci)}</td><td>${ciText(c.recall,x.recall_ci)}</td><td>${ciText(c.f1,x.f1_ci)}</td><td>${ciText(c.fpr,x.fpr_ci)}</td></tr>`;}).join('');$('#content').insertAdjacentHTML('beforeend',panel('Khoảng tin cậy 95% (Wilson / Bootstrap)',`<div class="panel-body"><p class="muted">Wilson 95% cho Precision/Recall/FPR; Bootstrap 95% (2.000 lượt, seed 42) cho F1. Mẫu nhỏ cho khoảng tin cậy rộng.</p><div class="table-wrap evaluation-table"><table><thead><tr><th>Cấu hình</th><th>n</th><th>Precision [CI]</th><th>Recall [CI]</th><th>F1 [CI]</th><th>FPR [CI]</th></tr></thead><tbody>${ciRows}</tbody></table></div></div>`));}
+    if((m.categories||[]).length)$('#content').insertAdjacentHTML('beforeend',renderCategoryTable(m.categories));
     const scenarios=m.scenarios||[];
     if(m.experiment){const e=m.experiment;$('#content').insertAdjacentHTML('beforeend',panel('Thực nghiệm Snort A/B/C đã lưu',`<div class="panel-body"><p>${e.calibration_trials} lượt hiệu chỉnh · ${e.trials_per_config} lượt holdout mỗi cấu hình · C: ${esc(e.selected)}</p><p class="muted">Thời gian từ frame đầu tới alert đầu tiên trên các lượt TP, dựa trên timestamp PCAP tổng hợp. Các cấu hình có tập TP khác nhau; số này không đo thời gian xử lý của hệ thống.</p><div class="table-wrap"><table><thead><tr><th>Cấu hình</th><th>TP được đo</th><th>Trung vị (s)</th><th>Min (s)</th><th>Max (s)</th></tr></thead><tbody>${e.detection_latency.map(r=>`<tr><td>${esc(r.config)}</td><td>${r.detected_positives}</td><td>${r.median_seconds??'—'}</td><td>${r.min_seconds??'—'}</td><td>${r.max_seconds??'—'}</td></tr>`).join('')}</tbody></table></div></div>`));}
     if(m.mixed_experiment){const e=m.mixed_experiment,r=e.resources,c=e.coverage;$('#content').insertAdjacentHTML('beforeend',panel('Mixed-live · tài nguyên Snort C',`<div class="panel-body"><p class="muted">Lưu lượng kiểm soát trong Docker bridge nội bộ · ${esc(e.verified_utc)} UTC. Mỗi nguồn là một lượt có nhãn. B/C replay đọc cùng PCAP đã lọc; C_live chạy trên interface.</p><div class="detail-grid mixed-resource">${[['Nguồn hoạt động chồng lấn',r.max_concurrent_clients],['Frame thu được',c.packets],['Thời gian workload',`${r.workload_seconds} s`],['Tốc độ frame capture',`${c.captured_frames_per_second} frame/s`],['CPU trung bình một lõi',`${r.mean_cpu_percent_one_core}%`],['RSS đỉnh Snort',`${r.peak_rss_mib} MiB`]].map(([k,v])=>`<div><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join('')}</div><p class="muted">${r.sample_count} mẫu CPU/RSS từ tiến trình Snort, trong ${r.sampled_seconds} s bao quanh workload. Tốc độ frame mô tả traffic thu được ở lần chạy này; công suất cực đại chưa được đo.</p><p class="notice">Chẩn đoán quét chậm (${e.diagnostic.packets} frame tách từ cùng PCAP): replay hỗn hợp ${e.diagnostic.mixed_replay_detected?'có cảnh báo':'bỏ sót'}, replay riêng ${e.diagnostic.isolated_replay_detected?'có cảnh báo':'bỏ sót'}. Phép chẩn đoán này nằm ngoài confusion matrix.</p><div class="table-wrap"><table><thead><tr><th>Cấu hình</th><th>Alert tổng</th><th>Alert nguồn lab</th></tr></thead><tbody>${e.configs.map(row=>`<tr><td>${esc(row.config)}</td><td>${row.alert_count}</td><td>${row.planned_alert_count}</td></tr>`).join('')}</tbody></table></div></div>`));}

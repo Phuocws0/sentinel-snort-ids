@@ -12,7 +12,7 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from .analysis import snapshot, evaluation, scenario_metrics, enrich
+from .analysis import snapshot, evaluation, scenario_metrics, category_metrics, evaluation_confidence_intervals, enrich
 from .catalog import RULES, IMPROVED_RULES
 from .demo import seed
 from .parsers import parse_jsonl, parse_evaluation
@@ -167,7 +167,14 @@ def create_app(db_path=None,with_demo=True):
     @app.get("/api/evaluation")
     def metrics(dataset:str=Query("demo",pattern=DATASET_PATTERN)):
         rows=store.cases(dataset)
-        result=dict(evaluation(rows),synthetic=dataset=="demo",trials=rows,scenarios=scenario_metrics(rows))
+        result=dict(
+            evaluation(rows),
+            synthetic=dataset=="demo",
+            trials=rows,
+            scenarios=scenario_metrics(rows),
+            categories=category_metrics(rows),
+            confidence_intervals=evaluation_confidence_intervals(rows),
+        )
         if dataset!='demo':
             report=matched_experiment(ROOT/'docs/evidence/abc',rows)
             if report:
@@ -176,6 +183,13 @@ def create_app(db_path=None,with_demo=True):
             if mixed:
                 result['mixed_experiment']={k:mixed[k] for k in ('origin','verified_utc','coverage','resources','configs','diagnostic')}
         return result
+
+    @app.get('/api/category-ci')
+    def category_ci():
+        path=ROOT/'docs/evidence/analysis/category-ci-report.json'
+        if not path.is_file():
+            return {'available':False}
+        return {'available':True,**json.loads(path.read_text())}
 
     @app.get('/api/ml-experiment')
     def ml_experiment():

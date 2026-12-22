@@ -1,8 +1,155 @@
 import hashlib
+import math
+import random
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from statistics import median
 from .catalog import describe_rule
+
+ATTACK_CATEGORIES = {
+    'rate_flood': {'label': 'DoS / Rate Flood', 'order': 1, 'is_attack': True},
+    'port_scan': {'label': 'Port Scan', 'order': 2, 'is_attack': True},
+    'sqli': {'label': 'SQL Injection', 'order': 3, 'is_attack': True},
+    'xss': {'label': 'XSS', 'order': 4, 'is_attack': True},
+    'other': {'label': 'Other Attack', 'order': 5, 'is_attack': True},
+    'benign': {'label': 'Benign (FP check)', 'order': 6, 'is_attack': False},
+}
+
+
+def classify_scenario(scenario, label):
+    """Map a trial scenario name and binary label into a coarse attack category."""
+    if int(label) == 0:
+        return 'benign'
+    name = str(scenario).lower()
+    if any(tok in name for tok in ('icmp', 'syn', 'flood', 'dos')):
+        return 'rate_flood'
+    if 'scan' in name:
+        return 'port_scan'
+    if 'sql' in name:
+        return 'sqli'
+    if 'xss' in name:
+        return 'xss'
+    return 'other'
+
+
+def wilson_ci(successes, total, z=1.959963984540054):
+    """Exact-form Wilson score 95% confidence interval for a binomial proportion."""
+    if total <= 0:
+        return None
+    p = successes / total
+    z2 = z * z
+    denom = 1.0 + z2 / total
+    center = (p + z2 / (2.0 * total)) / denom
+    half = (z / denom) * math.sqrt((p * (1.0 - p) / total) + (z2 / (4.0 * total * total)))
+    return [round(max(0.0, center - half), 4), round(min(1.0, center + half), 4)]
+
+
+def _percentile(sorted_vals, q):
+    if not sorted_vals:
+        return None
+    pos = q * (len(sorted_vals) - 1)
+    lo = int(math.floor(pos))
+    hi = int(math.ceil(pos))
+    if lo == hi:
+        return sorted_vals[lo]
+    frac = pos - lo
+    return sorted_vals[lo] * (1.0 - frac) + sorted_vals[hi] * frac
+
+
+def bootstrap_f1_ci(cases, iterations=2000, seed=42):
+    """Deterministic percentile bootstrap 95% CI for F1 score over labelled trials."""
+    n = len(cases)
+    if n == 0:
+        return None
+    # Encode outcomes as tuples (label, predicted) for fast deterministic resampling.
+    pairs = [(int(r['label']), int(r['predicted'])) for r in cases]
+    rng = random.Random(seed)
+    draws = []
+    for _ in range(iterations):
+        tp = fp = fn = 0
+        for _ in range(n):
+            y, pred = pairs[rng.randrange(n)]
+            if y == 1 and pred == 1:
+                tp += 1
+            elif y == 0 and pred == 1:
+                fp += 1
+            elif y == 1 and pred == 0:
+                fn += 1
+        denom = 2 * tp + fp + fn
+        if denom > 0:
+            draws.append(2.0 * tp / denom)
+    if not draws:
+        return None
+    draws.sort()
+    return [round(_percentile(draws, 0.025), 4), round(_percentile(draws, 0.975), 4)]
+
+
+def evaluation_confidence_intervals(rows, iterations=2000, seed=42):
+    """Compute Wilson 95% CI (Precision/Recall/FPR) and bootstrap 95% CI (F1) per config."""
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row['config']].append(row)
+    result = []
+    for config, cases in sorted(groups.items()):
+        tp = sum(r['label'] == 1 and r['predicted'] == 1 for r in cases)
+        fp = sum(r['label'] == 0 and r['predicted'] == 1 for r in cases)
+        tn = sum(r['label'] == 0 and r['predicted'] == 0 for r in cases)
+        fn = sum(r['label'] == 1 and r['predicted'] == 0 for r in cases)
+        result.append({
+            'config': config,
+            'n': len(cases),
+            'precision_ci': wilson_ci(tp, tp + fp),
+            'recall_ci': wilson_ci(tp, tp + fn),
+            'fpr_ci': wilson_ci(fp, fp + tn),
+            'f1_ci': bootstrap_f1_ci(cases, iterations=iterations, seed=seed),
+            'method': f'Wilson 95% (P/R/FPR); Bootstrap 95% ({iterations} draws, seed {seed}) for F1',
+        })
+    return result
+
+
+def category_metrics(rows):
+    """Group trial rows into coarse attack categories (plus Benign) per configuration."""
+    groups = defaultdict(list)
+    for row in rows:
+        cat = classify_scenario(row['scenario'], row['label'])
+        groups[cat].append(row)
+    ordered = sorted(groups.keys(), key=lambda c: ATTACK_CATEGORIES.get(c, {'order': 99})['order'])
+    output = []
+    for cat in ordered:
+        meta = ATTACK_CATEGORIES.get(cat, {'label': cat, 'is_attack': True})
+        cat_rows = groups[cat]
+        scenarios = sorted({r['scenario'] for r in cat_rows})
+        by_cfg = defaultdict(list)
+        for r in cat_rows:
+            by_cfg[r['config']].append(r)
+        for config, cases in sorted(by_cfg.items()):
+            tp = sum(r['label'] == 1 and r['predicted'] == 1 for r in cases)
+            fp = sum(r['label'] == 0 and r['predicted'] == 1 for r in cases)
+            tn = sum(r['label'] == 0 and r['predicted'] == 0 for r in cases)
+            fn = sum(r['label'] == 1 and r['predicted'] == 0 for r in cases)
+            is_attack = meta['is_attack']
+            detected = tp if is_attack else fp
+            total = (tp + fn) if is_attack else (fp + tn)
+            output.append({
+                'category': cat,
+                'category_label': meta['label'],
+                'is_attack': is_attack,
+                'scenarios': scenarios,
+                'config': config,
+                'n': len(cases),
+                'tp': tp,
+                'fp': fp,
+                'tn': tn,
+                'fn': fn,
+                'detected': detected,
+                'total': total,
+                'recall': (tp / (tp + fn)) if (tp + fn) else None,
+                'recall_ci': wilson_ci(tp, tp + fn) if (tp + fn) else None,
+                'fpr': (fp / (fp + tn)) if (fp + tn) else None,
+                'fpr_ci': wilson_ci(fp, fp + tn) if (fp + tn) else None,
+                'rate_ci': wilson_ci(detected, total),
+            })
+    return output
 
 
 def epoch(timestamp):

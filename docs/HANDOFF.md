@@ -238,4 +238,13 @@ kiểm hash/runs đã commit mà không cần Docker.
   - Slide [Sentinel_Snort_10min.pptx](presentation/Sentinel_Snort_10min.pptx) (23 trang)
     và [PRESENTATION_SCRIPT.md](PRESENTATION_SCRIPT.md) đã đồng bộ 3 slide mới (20–22)
     cùng theme dark-navy, đã render PDF/PNG kiểm tra trực quan không tràn chữ.
+- Bổ sung **Attack Category & Khoảng tin cậy 95% (CI)** (theo phản hồi reviewer):
+  - `backend/analysis.py`: `classify_scenario`, `wilson_ci`, `bootstrap_f1_ci`,
+    `evaluation_confidence_intervals`, `category_metrics` (giữ nguyên cấu trúc
+    `evaluation()` để tương thích ngược).
+  - `scripts/build_category_ci.py` sinh [category-ci-report.json](evidence/analysis/category-ci-report.json)
+    cho 6 tập thực nghiệm (có SHA-256 nguồn và kiểm chứng trong `verify_evidence.py`).
+  - API `GET /api/evaluation` trả thêm `categories` & `confidence_intervals`;
+    API mới `GET /api/category-ci` trả báo cáo tổng hợp 6 tập.
+  - Dashboard **Đánh giá** và **ML Lab** hiển thị bảng Attack Category & CI 95%.
 - Lệnh kiểm tra lần sau: `make check` (với `node` trong `PATH`).
